@@ -1,0 +1,3195 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="queries.html">
+      
+      
+        <link rel="next" href="visualization.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>tabular - weather-influxdb</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/docmaker.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tabular_1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="weather-influxdb" class="md-header__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            weather-influxdb
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              tabular
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../doc/1_introduction/overview.html" class="md-tabs__link">
+          
+  
+  
+  Read the project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../xray/index.html" class="md-tabs__link">
+          
+  
+  
+  Explore the code
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="weather-influxdb" class="md-nav__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    weather-influxdb
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read the project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Read the project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/1_introduction/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/2_data/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/3_results/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the code
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explore the code
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xray/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Packages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="app.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="chartkit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chartkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="clustering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="configkit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    configkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="influx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    influx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingestion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ingestion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="queries.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tabular
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="tabular.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tabular
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tabular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;tabular
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" tabular">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Column
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" Column">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;kind
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;unit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.KINDS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;KINDS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.title" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;title
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.axis_label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;axis_label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.to_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.from_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.column.Column.cast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;cast
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.csv_table_repository.CsvTableRepository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;CsvTableRepository
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" CsvTableRepository">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabular.csv_table_repository.CsvTableRepository.suffix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;suffix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.csv_table_repository.CsvTableRepository.schema_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;schema_path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.csv_table_repository.CsvTableRepository.save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;save
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.csv_table_repository.CsvTableRepository.load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;load
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.parquet_table_repository.ParquetTableRepository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ParquetTableRepository
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" ParquetTableRepository">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabular.parquet_table_repository.ParquetTableRepository.suffix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;suffix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.parquet_table_repository.ParquetTableRepository.KEY" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;KEY
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.parquet_table_repository.ParquetTableRepository.save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;save
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.parquet_table_repository.ParquetTableRepository.load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;load
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.schema.Schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Schema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" Schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabular.schema.Schema.columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.schema.Schema.names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.schema.Schema.__getitem__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__getitem__
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.schema.Schema.to_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.schema.Schema.from_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_dict
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.schema.Schema.apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;apply
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table.Table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Table
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" Table">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table.Table.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table.Table.data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table.Table.schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table_repository.TableRepository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;TableRepository
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" TableRepository">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table_repository.TableRepository.suffix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;suffix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table_repository.TableRepository.directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table_repository.TableRepository.path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table_repository.TableRepository.exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;exists
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table_repository.TableRepository.names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table_repository.TableRepository.save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;save
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabular.table_repository.TableRepository.load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;load
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="visualization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tabular_1">tabular</h1>
+<div class="docmaker-picture">
+<svg width="827pt" height="446pt"
+ viewBox="0.00 0.00 827.00 446.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 428)">
+<title>classes_tabular</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-428 809.12,-428 809.12,18 -18,18"/>
+<!-- tabular.column.Column -->
+<g id="node1" class="node">
+<title>tabular.column.Column</title>
+<g id="a_node1"><a xlink:href="#tabular.column.Column" xlink:title="tabular.column.Column" target="_top">
+<path fill="#f6fafd" stroke="none" d="M12,0C12,0 194,0 194,0 200,0 206,-6 206,-12 206,-12 206,-206 206,-206 206,-212 200,-218 194,-218 194,-218 12,-218 12,-218 6,-218 0,-212 0,-206 0,-206 0,-12 0,-12 0,-6 6,0 12,0"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-190 0,-190 206,-190 206,-190 0,-190"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-58 0,-58 206,-58 206,-58 0,-58"/>
+<path fill="none" stroke="#9fc2ed" d="M12,0C12,0 194,0 194,0 200,0 206,-6 206,-12 206,-12 206,-206 206,-206 206,-212 200,-218 194,-218 194,-218 12,-218 12,-218 6,-218 0,-212 0,-206 0,-206 0,-12 0,-12 0,-6 6,0 12,0"/>
+<polygon fill="#dfebf9" stroke="none" points="1,-190 1,-217 205,-217 205,-190 1,-190"/>
+<text xml:space="preserve" text-anchor="start" x="83.12" y="-201.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">Column</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-172" font-family="Segoe UI" font-size="11.00" fill="#374151">KINDS : ClassVar[tuple[str, ...]]</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-157" font-family="Segoe UI" font-size="11.00" fill="#374151">axis_label : str</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-142" font-family="Segoe UI" font-size="11.00" fill="#374151">kind : str</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-127" font-family="Segoe UI" font-size="11.00" fill="#374151">label : str | None</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-112" font-family="Segoe UI" font-size="11.00" fill="#374151">name : str</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-97" font-family="Segoe UI" font-size="11.00" fill="#374151">order : tuple | None</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-82" font-family="Segoe UI" font-size="11.00" fill="#374151">title : str</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-67" font-family="Segoe UI" font-size="11.00" fill="#374151">unit : str | None</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-40" font-family="Segoe UI" font-size="11.00" fill="#374151">cast(values: pd.Series): pd.Series</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-25" font-family="Segoe UI" font-size="11.00" fill="#374151">from_dict(values: dict[str, Any]): Column</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-10" font-family="Segoe UI" font-size="11.00" fill="#374151">to_dict(): dict[str, Any]</text>
+</a>
+</g>
+</g>
+<!-- tabular.csv_table_repository.CsvTableRepository -->
+<g id="node2" class="node">
+<title>tabular.csv_table_repository.CsvTableRepository</title>
+<g id="a_node2"><a xlink:href="#tabular.csv_table_repository.CsvTableRepository" xlink:title="tabular.csv_table_repository.CsvTableRepository" target="_top">
+<path fill="#f6fafd" stroke="none" d="M247.25,-52.5C247.25,-52.5 376.75,-52.5 376.75,-52.5 382.75,-52.5 388.75,-58.5 388.75,-64.5 388.75,-64.5 388.75,-153.5 388.75,-153.5 388.75,-159.5 382.75,-165.5 376.75,-165.5 376.75,-165.5 247.25,-165.5 247.25,-165.5 241.25,-165.5 235.25,-159.5 235.25,-153.5 235.25,-153.5 235.25,-64.5 235.25,-64.5 235.25,-58.5 241.25,-52.5 247.25,-52.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="235.25,-137.5 235.25,-137.5 388.75,-137.5 388.75,-137.5 235.25,-137.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="235.25,-110.5 235.25,-110.5 388.75,-110.5 388.75,-110.5 235.25,-110.5"/>
+<path fill="none" stroke="#9fc2ed" d="M247.25,-52.5C247.25,-52.5 376.75,-52.5 376.75,-52.5 382.75,-52.5 388.75,-58.5 388.75,-64.5 388.75,-64.5 388.75,-153.5 388.75,-153.5 388.75,-159.5 382.75,-165.5 376.75,-165.5 376.75,-165.5 247.25,-165.5 247.25,-165.5 241.25,-165.5 235.25,-159.5 235.25,-153.5 235.25,-153.5 235.25,-64.5 235.25,-64.5 235.25,-58.5 241.25,-52.5 247.25,-52.5"/>
+<polygon fill="#dfebf9" stroke="none" points="236.25,-137.5 236.25,-164.5 387.75,-164.5 387.75,-137.5 236.25,-137.5"/>
+<text xml:space="preserve" text-anchor="start" x="262.12" y="-149.05" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">CsvTableRepository</text>
+<text xml:space="preserve" text-anchor="start" x="242.25" y="-119.5" font-family="Segoe UI" font-size="11.00" fill="#374151">suffix : str</text>
+<text xml:space="preserve" text-anchor="start" x="242.25" y="-92.5" font-family="Segoe UI" font-size="11.00" fill="#374151">load(name: str): Table</text>
+<text xml:space="preserve" text-anchor="start" x="242.25" y="-77.5" font-family="Segoe UI" font-size="11.00" fill="#374151">save(table: Table): Path</text>
+<text xml:space="preserve" text-anchor="start" x="242.25" y="-62.5" font-family="Segoe UI" font-size="11.00" fill="#374151">schema_path(name: str): Path</text>
+</a>
+</g>
+</g>
+<!-- tabular.table_repository.TableRepository -->
+<g id="node6" class="node">
+<title>tabular.table_repository.TableRepository</title>
+<g id="a_node6"><a xlink:href="#tabular.table_repository.TableRepository" xlink:title="tabular.table_repository.TableRepository" target="_top">
+<path fill="#f6fafd" stroke="none" d="M374.62,-272C374.62,-272 473.38,-272 473.38,-272 479.38,-272 485.38,-278 485.38,-284 485.38,-284 485.38,-398 485.38,-398 485.38,-404 479.38,-410 473.38,-410 473.38,-410 374.62,-410 374.62,-410 368.62,-410 362.62,-404 362.62,-398 362.62,-398 362.62,-284 362.62,-284 362.62,-278 368.62,-272 374.62,-272"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="362.62,-382 362.62,-382 485.38,-382 485.38,-382 362.62,-382"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="362.62,-340 362.62,-340 485.38,-340 485.38,-340 362.62,-340"/>
+<path fill="none" stroke="#9fc2ed" d="M374.62,-272C374.62,-272 473.38,-272 473.38,-272 479.38,-272 485.38,-278 485.38,-284 485.38,-284 485.38,-398 485.38,-398 485.38,-404 479.38,-410 473.38,-410 473.38,-410 374.62,-410 374.62,-410 368.62,-410 362.62,-404 362.62,-398 362.62,-398 362.62,-284 362.62,-284 362.62,-278 368.62,-272 374.62,-272"/>
+<polygon fill="#dfebf9" stroke="none" points="363.62,-382 363.62,-409 484.38,-409 484.38,-382 363.62,-382"/>
+<text xml:space="preserve" text-anchor="start" x="382.75" y="-393.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">TableRepository</text>
+<text xml:space="preserve" text-anchor="start" x="369.62" y="-364" font-family="Segoe UI" font-size="11.00" fill="#374151">directory : Path</text>
+<text xml:space="preserve" text-anchor="start" x="369.62" y="-349" font-family="Segoe UI" font-size="11.00" fill="#374151">suffix : str</text>
+<text xml:space="preserve" text-anchor="start" x="369.62" y="-324.55" font-family="Segoe UI" font-size="11.00" fill="#374151">exists(name: str): bool</text>
+<text xml:space="preserve" text-anchor="start" x="369.62" y="-313.55" font-family="Segoe UI" font-style="italic" font-size="11.00" fill="#374151">load</text>
+<text xml:space="preserve" text-anchor="start" x="390.62" y="-313.55" font-family="Segoe UI" font-size="11.00" fill="#374151">(name: str): Table</text>
+<text xml:space="preserve" text-anchor="start" x="369.62" y="-302.55" font-family="Segoe UI" font-size="11.00" fill="#374151">names(): list[str]</text>
+<text xml:space="preserve" text-anchor="start" x="369.62" y="-291.55" font-family="Segoe UI" font-size="11.00" fill="#374151">path(name: str): Path</text>
+<text xml:space="preserve" text-anchor="start" x="369.62" y="-280.55" font-family="Segoe UI" font-style="italic" font-size="11.00" fill="#374151">save</text>
+<text xml:space="preserve" text-anchor="start" x="390.62" y="-280.55" font-family="Segoe UI" font-size="11.00" fill="#374151">(table: Table): Path</text>
+</a>
+</g>
+</g>
+<!-- tabular.csv_table_repository.CsvTableRepository&#45;&gt;tabular.table_repository.TableRepository -->
+<g id="edge1" class="edge">
+<title>tabular.csv_table_repository.CsvTableRepository&#45;&gt;tabular.table_repository.TableRepository</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M375.69,-165.46C375.69,-165.46 375.69,-257.84 375.69,-257.84"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="371.49,-257.84 375.69,-269.84 379.89,-257.84 371.49,-257.84"/>
+</g>
+<!-- tabular.parquet_table_repository.ParquetTableRepository -->
+<g id="node3" class="node">
+<title>tabular.parquet_table_repository.ParquetTableRepository</title>
+<g id="a_node3"><a xlink:href="#tabular.parquet_table_repository.ParquetTableRepository" xlink:title="tabular.parquet_table_repository.ParquetTableRepository" target="_top">
+<path fill="#f6fafd" stroke="none" d="M430.12,-52.5C430.12,-52.5 543.88,-52.5 543.88,-52.5 549.88,-52.5 555.88,-58.5 555.88,-64.5 555.88,-64.5 555.88,-153.5 555.88,-153.5 555.88,-159.5 549.88,-165.5 543.88,-165.5 543.88,-165.5 430.12,-165.5 430.12,-165.5 424.12,-165.5 418.12,-159.5 418.12,-153.5 418.12,-153.5 418.12,-64.5 418.12,-64.5 418.12,-58.5 424.12,-52.5 430.12,-52.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="418.12,-137.5 418.12,-137.5 555.88,-137.5 555.88,-137.5 418.12,-137.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="418.12,-95.5 418.12,-95.5 555.88,-95.5 555.88,-95.5 418.12,-95.5"/>
+<path fill="none" stroke="#9fc2ed" d="M430.12,-52.5C430.12,-52.5 543.88,-52.5 543.88,-52.5 549.88,-52.5 555.88,-58.5 555.88,-64.5 555.88,-64.5 555.88,-153.5 555.88,-153.5 555.88,-159.5 549.88,-165.5 543.88,-165.5 543.88,-165.5 430.12,-165.5 430.12,-165.5 424.12,-165.5 418.12,-159.5 418.12,-153.5 418.12,-153.5 418.12,-64.5 418.12,-64.5 418.12,-58.5 424.12,-52.5 430.12,-52.5"/>
+<polygon fill="#dfebf9" stroke="none" points="419.12,-137.5 419.12,-164.5 554.88,-164.5 554.88,-137.5 419.12,-137.5"/>
+<text xml:space="preserve" text-anchor="start" x="425.12" y="-149.05" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">ParquetTableRepository</text>
+<text xml:space="preserve" text-anchor="start" x="425.12" y="-119.5" font-family="Segoe UI" font-size="11.00" fill="#374151">KEY : bytes</text>
+<text xml:space="preserve" text-anchor="start" x="425.12" y="-104.5" font-family="Segoe UI" font-size="11.00" fill="#374151">suffix : str</text>
+<text xml:space="preserve" text-anchor="start" x="425.12" y="-77.5" font-family="Segoe UI" font-size="11.00" fill="#374151">load(name: str): Table</text>
+<text xml:space="preserve" text-anchor="start" x="425.12" y="-62.5" font-family="Segoe UI" font-size="11.00" fill="#374151">save(table: Table): Path</text>
+</a>
+</g>
+</g>
+<!-- tabular.parquet_table_repository.ParquetTableRepository&#45;&gt;tabular.table_repository.TableRepository -->
+<g id="edge2" class="edge">
+<title>tabular.parquet_table_repository.ParquetTableRepository&#45;&gt;tabular.table_repository.TableRepository</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M451.75,-165.46C451.75,-165.46 451.75,-257.84 451.75,-257.84"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="447.55,-257.84 451.75,-269.84 455.95,-257.84 447.55,-257.84"/>
+</g>
+<!-- tabular.schema.Schema -->
+<g id="node4" class="node">
+<title>tabular.schema.Schema</title>
+<g id="a_node4"><a xlink:href="#tabular.schema.Schema" xlink:title="tabular.schema.Schema" target="_top">
+<path fill="#f6fafd" stroke="none" d="M576.88,-277C576.88,-277 779.12,-277 779.12,-277 785.12,-277 791.12,-283 791.12,-289 791.12,-289 791.12,-393 791.12,-393 791.12,-399 785.12,-405 779.12,-405 779.12,-405 576.88,-405 576.88,-405 570.88,-405 564.88,-399 564.88,-393 564.88,-393 564.88,-289 564.88,-289 564.88,-283 570.88,-277 576.88,-277"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="564.88,-377 564.88,-377 791.12,-377 791.12,-377 564.88,-377"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="564.88,-335 564.88,-335 791.12,-335 791.12,-335 564.88,-335"/>
+<path fill="none" stroke="#9fc2ed" d="M576.88,-277C576.88,-277 779.12,-277 779.12,-277 785.12,-277 791.12,-283 791.12,-289 791.12,-289 791.12,-393 791.12,-393 791.12,-399 785.12,-405 779.12,-405 779.12,-405 576.88,-405 576.88,-405 570.88,-405 564.88,-399 564.88,-393 564.88,-393 564.88,-289 564.88,-289 564.88,-283 570.88,-277 576.88,-277"/>
+<polygon fill="#dfebf9" stroke="none" points="565.88,-377 565.88,-404 790.12,-404 790.12,-377 565.88,-377"/>
+<text xml:space="preserve" text-anchor="start" x="658.12" y="-388.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">Schema</text>
+<text xml:space="preserve" text-anchor="start" x="571.88" y="-359" font-family="Segoe UI" font-size="11.00" fill="#374151">columns</text>
+<text xml:space="preserve" text-anchor="start" x="571.88" y="-344" font-family="Segoe UI" font-size="11.00" fill="#374151">names : list[str]</text>
+<text xml:space="preserve" text-anchor="start" x="571.88" y="-317" font-family="Segoe UI" font-size="11.00" fill="#374151">apply(data: pd.DataFrame): pd.DataFrame</text>
+<text xml:space="preserve" text-anchor="start" x="571.88" y="-302" font-family="Segoe UI" font-size="11.00" fill="#374151">from_dict(values: list[dict[str, Any]]): Schema</text>
+<text xml:space="preserve" text-anchor="start" x="571.88" y="-287" font-family="Segoe UI" font-size="11.00" fill="#374151">to_dict(): list[dict[str, Any]]</text>
+</a>
+</g>
+</g>
+<!-- tabular.table.Table -->
+<g id="node5" class="node">
+<title>tabular.table.Table</title>
+<g id="a_node5"><a xlink:href="#tabular.table.Table" xlink:title="tabular.table.Table" target="_top">
+<path fill="#f6fafd" stroke="none" d="M659.38,-66C659.38,-66 696.62,-66 696.62,-66 702.62,-66 708.62,-72 708.62,-78 708.62,-78 708.62,-140 708.62,-140 708.62,-146 702.62,-152 696.62,-152 696.62,-152 659.38,-152 659.38,-152 653.38,-152 647.38,-146 647.38,-140 647.38,-140 647.38,-78 647.38,-78 647.38,-72 653.38,-66 659.38,-66"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="647.38,-124 647.38,-124 708.62,-124 708.62,-124 647.38,-124"/>
+<path fill="none" stroke="#9fc2ed" d="M659.38,-66C659.38,-66 696.62,-66 696.62,-66 702.62,-66 708.62,-72 708.62,-78 708.62,-78 708.62,-140 708.62,-140 708.62,-146 702.62,-152 696.62,-152 696.62,-152 659.38,-152 659.38,-152 653.38,-152 647.38,-146 647.38,-140 647.38,-140 647.38,-78 647.38,-78 647.38,-72 653.38,-66 659.38,-66"/>
+<polygon fill="#dfebf9" stroke="none" points="648.38,-124 648.38,-151 707.62,-151 707.62,-124 648.38,-124"/>
+<text xml:space="preserve" text-anchor="start" x="664.5" y="-135.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">Table</text>
+<text xml:space="preserve" text-anchor="start" x="654.38" y="-106" font-family="Segoe UI" font-size="11.00" fill="#374151">data</text>
+<text xml:space="preserve" text-anchor="start" x="654.38" y="-91" font-family="Segoe UI" font-size="11.00" fill="#374151">name : str</text>
+<text xml:space="preserve" text-anchor="start" x="654.38" y="-76" font-family="Segoe UI" font-size="11.00" fill="#374151">schema</text>
+</a>
+</g>
+</g>
+<!-- tabular.table.Table&#45;&gt;tabular.schema.Schema -->
+<g id="edge3" class="edge">
+<title>tabular.table.Table&#45;&gt;tabular.schema.Schema</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M678,-151.82C678,-151.82 678,-263.46 678,-263.46"/>
+<polygon fill="#a3b1c6" stroke="#a3b1c6" stroke-width="1.6" points="678,-275.46 672.6,-263.46 677.7,-271.41 677.7,-263.46 678,-263.46 678.3,-263.46 678.3,-271.41 683.4,-263.46 678,-275.46"/>
+<text xml:space="preserve" text-anchor="middle" x="663" y="-199.09" font-family="Segoe UI" font-size="9.00" fill="#6b7280">schema</text>
+</g>
+</g>
+</svg>
+</div>
+
+<h2 id="api">API</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tabular"></a>
+    <div class="doc doc-contents first">
+
+        <p>Typed tables on files: what each column means, and repositories that keep it.</p>
+<p>A small, reusable package with no dependency on any project. A
+:class:<code>Schema</code> says what each column of a DataFrame means; a :class:<code>Table</code>
+keeps the data together with its schema; a :class:<code>TableRepository</code> saves
+tables as files and reads them back without losing the schema (Parquet, or
+CSV with a schema file beside it).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="tabular.column.Column" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">Column</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">Column</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'number'</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>What one column of a table holds.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            name (tabular.column.Column.name)" href="#tabular.column.Column.name">name</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>column name in the DataFrame.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            kind (tabular.column.Column.kind)" href="#tabular.column.Column.kind">kind</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"category"</code> (labels, such as a city), <code>"number"</code> (a measured
+value), <code>"integer"</code> (an ordered count, such as a year or month)
+or <code>"date"</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            label (tabular.column.Column.label)" href="#tabular.column.Column.label">label</a></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>human-readable name; derived from <code>name</code> if omitted.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            unit (tabular.column.Column.unit)" href="#tabular.column.Column.unit">unit</a></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>unit of the values (<code>"°C"</code>, <code>"%"</code>), if any.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            order (tabular.column.Column.order)" href="#tabular.column.Column.order">order</a></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the natural order of a category column (for example the
+seasons); <code>None</code> when the order is not meaningful.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            __post_init__ (tabular.column.Column.__post_init__)" href="#tabular.column.Column.__post_init__">__post_init__</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            to_dict (tabular.column.Column.to_dict)" href="#tabular.column.Column.to_dict">to_dict</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The description as plain values, to store it with the data; unset fields are left out.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            from_dict (tabular.column.Column.from_dict)" href="#tabular.column.Column.from_dict">from_dict</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The column described by <code>values</code>, as written by :meth:<code>to_dict</code>.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            cast (tabular.column.Column.cast)" href="#tabular.column.Column.cast">cast</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Convert <code>values</code> (for example as read from a CSV) to this kind.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.column.Column.name" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">name</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.column.Column.kind" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">kind</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'number'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.column.Column.label" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">label</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.column.Column.unit" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">unit</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.column.Column.order" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">order</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">order</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.column.Column.KINDS" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">KINDS</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">KINDS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'category'</span><span class="p">,</span> <span class="s1">'number'</span><span class="p">,</span> <span class="s1">'integer'</span><span class="p">,</span> <span class="s1">'date'</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.column.Column.title" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">title</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">title</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The label, or the name made readable (<code>first_average</code> -&gt; <code>First average</code>).</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.column.Column.axis_label" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">axis_label</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">axis_label</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The title followed by the unit, as shown on a chart axis.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.column.Column.__post_init__" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">__post_init__</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.column.Column.to_dict" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">to_dict</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_dict</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The description as plain values, to store it with the data; unset fields are left out.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.column.Column.from_dict" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">from_dict</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">from_dict</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Column</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The column described by <code>values</code>, as written by :meth:<code>to_dict</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.column.Column.cast" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">cast</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">cast</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Convert <code>values</code> (for example as read from a CSV) to this kind.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="tabular.csv_table_repository.CsvTableRepository" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">CsvTableRepository</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">CsvTableRepository</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            TableRepository (tabular.table_repository.TableRepository)" href="#tabular.table_repository.TableRepository">TableRepository</a></code></p>
+
+
+
+        <p>Tables as CSV files, readable by eye or in a spreadsheet.</p>
+<p>A CSV file cannot hold types or descriptions, so the schema goes to a file
+beside it, <code>&lt;name&gt;.schema.json</code>; on loading, the schema converts the
+columns back to their kinds. A CSV without that file is loaded with an
+empty schema.</p>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            schema_path (tabular.csv_table_repository.CsvTableRepository.schema_path)" href="#tabular.csv_table_repository.CsvTableRepository.schema_path">schema_path</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The file beside the CSV that holds its schema.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            save (tabular.csv_table_repository.CsvTableRepository.save)" href="#tabular.csv_table_repository.CsvTableRepository.save">save</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            load (tabular.csv_table_repository.CsvTableRepository.load)" href="#tabular.csv_table_repository.CsvTableRepository.load">load</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            suffix (tabular.csv_table_repository.CsvTableRepository.suffix)" href="#tabular.csv_table_repository.CsvTableRepository.suffix">suffix</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.csv_table_repository.CsvTableRepository.suffix" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">suffix</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">suffix</span> <span class="o">=</span> <span class="s1">'.csv'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.csv_table_repository.CsvTableRepository.schema_path" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">schema_path</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">schema_path</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The file beside the CSV that holds its schema.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.csv_table_repository.CsvTableRepository.save" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">save</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">save</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">Table</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.csv_table_repository.CsvTableRepository.load" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">load</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">load</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Table</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="tabular.parquet_table_repository.ParquetTableRepository" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">ParquetTableRepository</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">ParquetTableRepository</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            TableRepository (tabular.table_repository.TableRepository)" href="#tabular.table_repository.TableRepository">TableRepository</a></code></p>
+
+
+
+        <p>Tables as Parquet files: typed columns, with the schema inside.</p>
+<p>Parquet keeps the type of every column (integers stay integers, dates stay
+dates, an ordered category keeps its order). The schema is stored in the
+file's own key-value metadata, under the key <code>tabular.schema</code>, so a
+single file is enough to read the table back.</p>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            save (tabular.parquet_table_repository.ParquetTableRepository.save)" href="#tabular.parquet_table_repository.ParquetTableRepository.save">save</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            load (tabular.parquet_table_repository.ParquetTableRepository.load)" href="#tabular.parquet_table_repository.ParquetTableRepository.load">load</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            suffix (tabular.parquet_table_repository.ParquetTableRepository.suffix)" href="#tabular.parquet_table_repository.ParquetTableRepository.suffix">suffix</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            KEY (tabular.parquet_table_repository.ParquetTableRepository.KEY)" href="#tabular.parquet_table_repository.ParquetTableRepository.KEY">KEY</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.parquet_table_repository.ParquetTableRepository.suffix" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">suffix</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">suffix</span> <span class="o">=</span> <span class="s1">'.parquet'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.parquet_table_repository.ParquetTableRepository.KEY" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">KEY</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">KEY</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">'tabular.schema'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.parquet_table_repository.ParquetTableRepository.save" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">save</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">save</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">Table</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.parquet_table_repository.ParquetTableRepository.load" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">load</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">load</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Table</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="tabular.schema.Schema" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">Schema</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">Schema</span><span class="p">(</span><span class="o">*</span><span class="n">columns</span><span class="p">:</span> <span class="n">Column</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>The columns of a table, by name.</p>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><span class="n">schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="p">(</span>
+    <span class="n">Column</span><span class="p">(</span><span class="s2">"city"</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">),</span>
+    <span class="n">Column</span><span class="p">(</span><span class="s2">"average"</span><span class="p">,</span> <span class="s2">"number"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Average temperature"</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"°C"</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">typed</span> <span class="o">=</span> <span class="n">schema</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"result.csv"</span><span class="p">))</span>
+<span class="n">schema</span><span class="p">[</span><span class="s2">"average"</span><span class="p">]</span><span class="o">.</span><span class="n">axis_label</span>   <span class="c1"># "Average temperature (°C)"</span>
+</code></pre></div>
+</details>
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>columns</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            Column (tabular.column.Column)" href="#tabular.column.Column">Column</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the described columns. Columns of the table that are not
+listed are left as they are.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            __getitem__ (tabular.schema.Schema.__getitem__)" href="#tabular.schema.Schema.__getitem__">__getitem__</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The description of <code>name</code>; a plain number column if not described.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            to_dict (tabular.schema.Schema.to_dict)" href="#tabular.schema.Schema.to_dict">to_dict</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The described columns as plain values, in order, to store them with the data.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            from_dict (tabular.schema.Schema.from_dict)" href="#tabular.schema.Schema.from_dict">from_dict</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The schema described by <code>values</code>, as written by :meth:<code>to_dict</code>.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            apply (tabular.schema.Schema.apply)" href="#tabular.schema.Schema.apply">apply</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>A copy of <code>data</code> with every described column converted to its kind.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            columns (tabular.schema.Schema.columns)" href="#tabular.schema.Schema.columns">columns</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            names (tabular.schema.Schema.names)" href="#tabular.schema.Schema.names">names</a></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Names of the described columns, in declaration order.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.schema.Schema.columns" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">columns</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">columns</span> <span class="o">=</span> <span class="p">{</span><span class="n">column</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">column</span> <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">}</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.schema.Schema.names" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">names</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Names of the described columns, in declaration order.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.schema.Schema.__getitem__" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">__getitem__</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">__getitem__</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Column</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The description of <code>name</code>; a plain number column if not described.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.schema.Schema.to_dict" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">to_dict</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_dict</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The described columns as plain values, in order, to store them with the data.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.schema.Schema.from_dict" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">from_dict</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">from_dict</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Schema</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The schema described by <code>values</code>, as written by :meth:<code>to_dict</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.schema.Schema.apply" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">apply</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">apply</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A copy of <code>data</code> with every described column converted to its kind.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="tabular.table.Table" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">Table</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">Table</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">schema</span><span class="p">:</span> <span class="n">Schema</span> <span class="o">=</span> <span class="n">Schema</span><span class="p">())</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>A named table together with what its columns mean.</p>
+<p>A value object: name, rows and schema always travel together (to be
+saved, read back or drawn), so they are kept in one object instead of
+being passed around as separate values. Facts about the rows, such as the
+season they refer to, are columns of the data, not extra attributes.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            name (tabular.table.Table.name)" href="#tabular.table.Table.name">name</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the table's name; a repository uses it as the file name.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            data (tabular.table.Table.data)" href="#tabular.table.Table.data">data</a></code></td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the rows.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            schema (tabular.table.Table.schema)" href="#tabular.table.Table.schema">schema</a></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            Schema (tabular.schema.Schema)" href="#tabular.schema.Schema">Schema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>kind, label, unit and order of the columns.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.table.Table.name" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">name</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.table.Table.data" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">data</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">data</span><span class="p">:</span> <span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.table.Table.schema" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">schema</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">schema</span><span class="p">:</span> <span class="n">Schema</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">Schema</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="tabular.table_repository.TableRepository" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">TableRepository</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">TableRepository</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="abc.ABC">ABC</span></code></p>
+
+
+
+        <p>Saves tables as files in one folder and reads them back, schema included.</p>
+<p>A service object, not a value: it holds no table, only the folder where
+tables are kept. <em>Pattern: Repository</em>, with the file format as a
+<em>Strategy</em>: subclasses choose the format; whoever saves or loads tables
+only sees this interface, so the format can be changed where the
+repository is created.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>directory</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="os.PathLike">PathLike</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the folder of the files; created when the first table is saved.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            path (tabular.table_repository.TableRepository.path)" href="#tabular.table_repository.TableRepository.path">path</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The file of the table called <code>name</code>.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            exists (tabular.table_repository.TableRepository.exists)" href="#tabular.table_repository.TableRepository.exists">exists</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Whether a table called <code>name</code> has been saved.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            names (tabular.table_repository.TableRepository.names)" href="#tabular.table_repository.TableRepository.names">names</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The names of the saved tables, sorted.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            save (tabular.table_repository.TableRepository.save)" href="#tabular.table_repository.TableRepository.save">save</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Write <code>table</code> and return the path of its file.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            load (tabular.table_repository.TableRepository.load)" href="#tabular.table_repository.TableRepository.load">load</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Read the table called <code>name</code>, with its schema.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            suffix (tabular.table_repository.TableRepository.suffix)" href="#tabular.table_repository.TableRepository.suffix">suffix</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>File extension of the format, such as <code>".parquet"</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            directory (tabular.table_repository.TableRepository.directory)" href="#tabular.table_repository.TableRepository.directory">directory</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.table_repository.TableRepository.suffix" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">suffix</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>File extension of the format, such as <code>".parquet"</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="tabular.table_repository.TableRepository.directory" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">directory</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">directory</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.table_repository.TableRepository.path" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">path</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">path</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The file of the table called <code>name</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.table_repository.TableRepository.exists" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">exists</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">exists</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Whether a table called <code>name</code> has been saved.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.table_repository.TableRepository.names" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">names</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">names</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The names of the saved tables, sorted.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.table_repository.TableRepository.save" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">save</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">save</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">Table</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Write <code>table</code> and return the path of its file.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="tabular.table_repository.TableRepository.load" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">load</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">load</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Table</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read the table called <code>name</code>, with its schema.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="FileNotFoundError">FileNotFoundError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if no such table has been saved.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "toc.integrate", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/docmaker.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "queries": {
+    "q1_temperature_city_season": {
+      "chart": "chartkit.BarChart",
+      "params": {"x": "season", "y": "average"},
+      "title": "Average temperature by season - {city}",
+      "group_by": ["city"]
+    },
+    "q2_humidity_daily_variation": {
+      "chart": "chartkit.LineChart",
+      "params": {"x": "day", "y": "variation"},
+      "title": "Daily humidity variation - {city}",
+      "group_by": ["city"]
+    },
+    "q3_rain_peak": {
+      "chart": "chartkit.BarChart",
+      "params": {"x": "city", "y": "rain"},
+      "title": "Rainy hours on the rainiest day, by city - {season}"
+    },
+    "q4_temperature_monthly": {
+      "chart": "chartkit.LineChart",
+      "params": {"x": "year", "y": "average"},
+      "title": "Average temperature in {month_name} - {city}, {season}",
+      "group_by": ["city", "month"]
+    },
+    "q5_humidity_annual": {
+      "chart": "chartkit.BarChart",
+      "params": {"x": "city", "y": "average"},
+      "title": "Average humidity in {year}, by city - {season}",
+      "group_by": ["year"]
+    }
+  },
+  "clusters": {
+    "chart": "chartkit.LineChart",
+    "params": {"x": "year", "y": "centroid", "series": "cluster"},
+    "title": "Recurring values - {country}, {season}"
+  }
+}

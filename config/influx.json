@@ -1,0 +1,6 @@
+{
+  "url": "http://localhost:8086",
+  "org": "University of Brescia",
+  "bucket": "homework",
+  "timeout_ms": null
+}

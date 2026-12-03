@@ -1,0 +1,2886 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="app.html">
+      
+      
+        <link rel="next" href="clustering.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>chartkit - weather-influxdb</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/docmaker.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chartkit_1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="weather-influxdb" class="md-header__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            weather-influxdb
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              chartkit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../doc/1_introduction/overview.html" class="md-tabs__link">
+          
+  
+  
+  Read the project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../xray/index.html" class="md-tabs__link">
+          
+  
+  
+  Explore the code
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="weather-influxdb" class="md-nav__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    weather-influxdb
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read the project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Read the project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/1_introduction/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/2_data/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/3_results/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the code
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explore the code
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xray/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Packages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="app.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chartkit
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="chartkit.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chartkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chartkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;chartkit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" chartkit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.bar_chart.BarChart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;BarChart
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" BarChart">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.bar_chart.BarChart.BAR_SIZE" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;BAR_SIZE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.bar_chart.BarChart.horizontal_from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;horizontal_from
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.bar_chart.BarChart.figsize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;figsize
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.bar_chart.BarChart.draw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;draw
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.chart.Chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Chart
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" Chart">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.chart.Chart.x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;x
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.chart.Chart.y" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;y
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.chart.Chart.theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;theme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.chart.Chart.render" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;render
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.chart.Chart.title_pad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;title_pad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.chart.Chart.figsize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;figsize
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.chart.Chart.draw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;draw
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.line_chart.LineChart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;LineChart
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" LineChart">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.line_chart.LineChart.series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;series
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.line_chart.LineChart.title_pad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;title_pad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.line_chart.LineChart.draw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;draw
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Theme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" Theme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.palette" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;palette
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;surface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.ink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;ink
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.ink_secondary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;ink_secondary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.ink_muted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;ink_muted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;grid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;baseline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.font_family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;font_family
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.title_size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;title_size
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.text_size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;text_size
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.figsize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;figsize
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.dpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;dpi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.installed_fonts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;installed_fonts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chartkit.theme.Theme.context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;context
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="clustering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="configkit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    configkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="influx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    influx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingestion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ingestion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="queries.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tabular.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tabular
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="visualization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chartkit_1">chartkit</h1>
+<div class="docmaker-picture">
+<svg width="875pt" height="495pt"
+ viewBox="0.00 0.00 875.00 495.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 477)">
+<title>classes_chartkit</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-477 856.88,-477 856.88,18 -18,18"/>
+<!-- chartkit.bar_chart.BarChart -->
+<g id="node1" class="node">
+<title>chartkit.bar_chart.BarChart</title>
+<g id="a_node1"><a xlink:href="#chartkit.bar_chart.BarChart" xlink:title="chartkit.bar_chart.BarChart" target="_top">
+<path fill="#f6fafd" stroke="none" d="M12,-75C12,-75 287,-75 287,-75 293,-75 299,-81 299,-87 299,-87 299,-176 299,-176 299,-182 293,-188 287,-188 287,-188 12,-188 12,-188 6,-188 0,-182 0,-176 0,-176 0,-87 0,-87 0,-81 6,-75 12,-75"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-160 0,-160 299,-160 299,-160 0,-160"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-118 0,-118 299,-118 299,-118 0,-118"/>
+<path fill="none" stroke="#9fc2ed" d="M12,-75C12,-75 287,-75 287,-75 293,-75 299,-81 299,-87 299,-87 299,-176 299,-176 299,-182 293,-188 287,-188 287,-188 12,-188 12,-188 6,-188 0,-182 0,-176 0,-176 0,-87 0,-87 0,-81 6,-75 12,-75"/>
+<polygon fill="#dfebf9" stroke="none" points="1,-160 1,-187 298,-187 298,-160 1,-160"/>
+<text xml:space="preserve" text-anchor="start" x="126.62" y="-171.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">BarChart</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-142" font-family="Segoe UI" font-size="11.00" fill="#374151">BAR_SIZE : float</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-127" font-family="Segoe UI" font-size="11.00" fill="#374151">horizontal_from : int</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-100" font-family="Segoe UI" font-size="11.00" fill="#374151">draw(ax: Axes, data: pd.DataFrame, schema: Schema): None</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-85" font-family="Segoe UI" font-size="11.00" fill="#374151">figsize(data: pd.DataFrame): tuple[float, float]</text>
+</a>
+</g>
+</g>
+<!-- chartkit.chart.Chart -->
+<g id="node2" class="node">
+<title>chartkit.chart.Chart</title>
+<g id="a_node2"><a xlink:href="#chartkit.chart.Chart" xlink:title="chartkit.chart.Chart" target="_top">
+<path fill="#f6fafd" stroke="none" d="M298.75,-317C298.75,-317 656.25,-317 656.25,-317 662.25,-317 668.25,-323 668.25,-329 668.25,-329 668.25,-447 668.25,-447 668.25,-453 662.25,-459 656.25,-459 656.25,-459 298.75,-459 298.75,-459 292.75,-459 286.75,-453 286.75,-447 286.75,-447 286.75,-329 286.75,-329 286.75,-323 292.75,-317 298.75,-317"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="286.75,-431 286.75,-431 668.25,-431 668.25,-431 286.75,-431"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="286.75,-374 286.75,-374 668.25,-374 668.25,-374 286.75,-374"/>
+<path fill="none" stroke="#9fc2ed" d="M298.75,-317C298.75,-317 656.25,-317 656.25,-317 662.25,-317 668.25,-323 668.25,-329 668.25,-329 668.25,-447 668.25,-447 668.25,-453 662.25,-459 656.25,-459 656.25,-459 298.75,-459 298.75,-459 292.75,-459 286.75,-453 286.75,-447 286.75,-447 286.75,-329 286.75,-329 286.75,-323 292.75,-317 298.75,-317"/>
+<polygon fill="#dfebf9" stroke="none" points="287.75,-431 287.75,-458 667.25,-458 667.25,-431 287.75,-431"/>
+<text xml:space="preserve" text-anchor="start" x="463.25" y="-442.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">Chart</text>
+<text xml:space="preserve" text-anchor="start" x="293.75" y="-413" font-family="Segoe UI" font-size="11.00" fill="#374151">theme</text>
+<text xml:space="preserve" text-anchor="start" x="293.75" y="-398" font-family="Segoe UI" font-size="11.00" fill="#374151">x : str</text>
+<text xml:space="preserve" text-anchor="start" x="293.75" y="-383" font-family="Segoe UI" font-size="11.00" fill="#374151">y : str</text>
+<text xml:space="preserve" text-anchor="start" x="293.75" y="-358.55" font-family="Segoe UI" font-style="italic" font-size="11.00" fill="#374151">draw</text>
+<text xml:space="preserve" text-anchor="start" x="317.75" y="-358.55" font-family="Segoe UI" font-size="11.00" fill="#374151">(ax: Axes, data: pd.DataFrame, schema: Schema): None</text>
+<text xml:space="preserve" text-anchor="start" x="293.75" y="-347.55" font-family="Segoe UI" font-size="11.00" fill="#374151">figsize(data: pd.DataFrame): tuple[float, float]</text>
+<text xml:space="preserve" text-anchor="start" x="293.75" y="-336.55" font-family="Segoe UI" font-size="11.00" fill="#374151">render(data: pd.DataFrame, schema: Schema | None, title: str | None): Figure</text>
+<text xml:space="preserve" text-anchor="start" x="293.75" y="-325.55" font-family="Segoe UI" font-size="11.00" fill="#374151">title_pad(): float</text>
+</a>
+</g>
+</g>
+<!-- chartkit.bar_chart.BarChart&#45;&gt;chartkit.chart.Chart -->
+<g id="edge1" class="edge">
+<title>chartkit.bar_chart.BarChart&#45;&gt;chartkit.chart.Chart</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M292.88,-187.79C292.88,-187.79 292.88,-302.74 292.88,-302.74"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="288.68,-302.74 292.88,-314.74 297.08,-302.74 288.68,-302.74"/>
+</g>
+<!-- chartkit.line_chart.LineChart -->
+<g id="node3" class="node">
+<title>chartkit.line_chart.LineChart</title>
+<g id="a_node3"><a xlink:href="#chartkit.line_chart.LineChart" xlink:title="chartkit.line_chart.LineChart" target="_top">
+<path fill="#f6fafd" stroke="none" d="M340,-82.5C340,-82.5 615,-82.5 615,-82.5 621,-82.5 627,-88.5 627,-94.5 627,-94.5 627,-168.5 627,-168.5 627,-174.5 621,-180.5 615,-180.5 615,-180.5 340,-180.5 340,-180.5 334,-180.5 328,-174.5 328,-168.5 328,-168.5 328,-94.5 328,-94.5 328,-88.5 334,-82.5 340,-82.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="328,-152.5 328,-152.5 627,-152.5 627,-152.5 328,-152.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="328,-125.5 328,-125.5 627,-125.5 627,-125.5 328,-125.5"/>
+<path fill="none" stroke="#9fc2ed" d="M340,-82.5C340,-82.5 615,-82.5 615,-82.5 621,-82.5 627,-88.5 627,-94.5 627,-94.5 627,-168.5 627,-168.5 627,-174.5 621,-180.5 615,-180.5 615,-180.5 340,-180.5 340,-180.5 334,-180.5 328,-174.5 328,-168.5 328,-168.5 328,-94.5 328,-94.5 328,-88.5 334,-82.5 340,-82.5"/>
+<polygon fill="#dfebf9" stroke="none" points="329,-152.5 329,-179.5 626,-179.5 626,-152.5 329,-152.5"/>
+<text xml:space="preserve" text-anchor="start" x="452.75" y="-164.05" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">LineChart</text>
+<text xml:space="preserve" text-anchor="start" x="335" y="-134.5" font-family="Segoe UI" font-size="11.00" fill="#374151">series : str | None</text>
+<text xml:space="preserve" text-anchor="start" x="335" y="-107.5" font-family="Segoe UI" font-size="11.00" fill="#374151">draw(ax: Axes, data: pd.DataFrame, schema: Schema): None</text>
+<text xml:space="preserve" text-anchor="start" x="335" y="-92.5" font-family="Segoe UI" font-size="11.00" fill="#374151">title_pad(): float</text>
+</a>
+</g>
+</g>
+<!-- chartkit.line_chart.LineChart&#45;&gt;chartkit.chart.Chart -->
+<g id="edge2" class="edge">
+<title>chartkit.line_chart.LineChart&#45;&gt;chartkit.chart.Chart</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M477.5,-180.35C477.5,-180.35 477.5,-302.61 477.5,-302.61"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="473.3,-302.61 477.5,-314.61 481.7,-302.61 473.3,-302.61"/>
+</g>
+<!-- chartkit.theme.Theme -->
+<g id="node4" class="node">
+<title>chartkit.theme.Theme</title>
+<g id="a_node4"><a xlink:href="#chartkit.theme.Theme" xlink:title="chartkit.theme.Theme" target="_top">
+<path fill="#f6fafd" stroke="none" d="M668.12,0C668.12,0 826.88,0 826.88,0 832.88,0 838.88,-6 838.88,-12 838.88,-12 838.88,-251 838.88,-251 838.88,-257 832.88,-263 826.88,-263 826.88,-263 668.12,-263 668.12,-263 662.12,-263 656.12,-257 656.12,-251 656.12,-251 656.12,-12 656.12,-12 656.12,-6 662.12,0 668.12,0"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="656.12,-235 656.12,-235 838.88,-235 838.88,-235 656.12,-235"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="656.12,-43 656.12,-43 838.88,-43 838.88,-43 656.12,-43"/>
+<path fill="none" stroke="#9fc2ed" d="M668.12,0C668.12,0 826.88,0 826.88,0 832.88,0 838.88,-6 838.88,-12 838.88,-12 838.88,-251 838.88,-251 838.88,-257 832.88,-263 826.88,-263 826.88,-263 668.12,-263 668.12,-263 662.12,-263 656.12,-257 656.12,-251 656.12,-251 656.12,-12 656.12,-12 656.12,-6 662.12,0 668.12,0"/>
+<polygon fill="#dfebf9" stroke="none" points="657.12,-235 657.12,-262 837.88,-262 837.88,-235 657.12,-235"/>
+<text xml:space="preserve" text-anchor="start" x="729.88" y="-246.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">Theme</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-217" font-family="Segoe UI" font-size="11.00" fill="#374151">baseline : str</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-202" font-family="Segoe UI" font-size="11.00" fill="#374151">dpi : int</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-187" font-family="Segoe UI" font-size="11.00" fill="#374151">figsize : tuple[float, float]</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-172" font-family="Segoe UI" font-size="11.00" fill="#374151">font_family : tuple[str, ...]</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-157" font-family="Segoe UI" font-size="11.00" fill="#374151">grid : str</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-142" font-family="Segoe UI" font-size="11.00" fill="#374151">ink : str</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-127" font-family="Segoe UI" font-size="11.00" fill="#374151">ink_muted : str</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-112" font-family="Segoe UI" font-size="11.00" fill="#374151">ink_secondary : str</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-97" font-family="Segoe UI" font-size="11.00" fill="#374151">palette : tuple[str, ...]</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-82" font-family="Segoe UI" font-size="11.00" fill="#374151">surface : str</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-67" font-family="Segoe UI" font-size="11.00" fill="#374151">text_size : float</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-52" font-family="Segoe UI" font-size="11.00" fill="#374151">title_size : float</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-25" font-family="Segoe UI" font-size="11.00" fill="#374151">context(): AbstractContextManager</text>
+<text xml:space="preserve" text-anchor="start" x="663.12" y="-10" font-family="Segoe UI" font-size="11.00" fill="#374151">installed_fonts(): list[str]</text>
+</a>
+</g>
+</g>
+<!-- chartkit.theme.Theme&#45;&gt;chartkit.chart.Chart -->
+<g id="edge3" class="edge">
+<title>chartkit.theme.Theme&#45;&gt;chartkit.chart.Chart</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M662.19,-262.76C662.19,-262.76 662.19,-301.02 662.19,-301.02"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="662.19,-301.26 666.99,-308.46 662.19,-315.66 657.39,-308.46 662.19,-301.26"/>
+<text xml:space="preserve" text-anchor="middle" x="649.81" y="-273.34" font-family="Segoe UI" font-size="9.00" fill="#6b7280">theme</text>
+</g>
+</g>
+</svg>
+</div>
+
+<h2 id="api">API</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="chartkit"></a>
+    <div class="doc doc-contents first">
+
+        <p>Clean, consistent charts from a DataFrame and its schema.</p>
+<p>A small, reusable package: it knows nothing about files, queries or any
+project. A :class:<code>Chart</code> draws a table and returns a matplotlib figure; the
+:class:<code>Theme</code> decides how every chart looks.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="chartkit.bar_chart.BarChart" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">BarChart</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">BarChart</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">horizontal_from</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span> <span class="o">=</span> <span class="n">DEFAULT_THEME</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            Chart (chartkit.chart.Chart)" href="#chartkit.chart.Chart">Chart</a></code></p>
+
+
+
+        <p>One bar per category, with its value at the tip.</p>
+<p>The bars follow the order of the category column when its schema gives
+one (for example the seasons). Otherwise they are sorted by value, largest
+first. From <code>horizontal_from</code> categories on, the bars are horizontal, so
+long names stay readable without rotating them.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>x</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the category column.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>y</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the value column.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>horizontal_from</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>number of categories from which bars become horizontal.</p>
+              </div>
+            </td>
+            <td>
+                  <code>8</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>theme</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            Theme (chartkit.theme.Theme)" href="#chartkit.theme.Theme">Theme</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>how the chart looks.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="chartkit.theme.DEFAULT_THEME">DEFAULT_THEME</span></code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            figsize (chartkit.bar_chart.BarChart.figsize)" href="#chartkit.bar_chart.BarChart.figsize">figsize</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            draw (chartkit.bar_chart.BarChart.draw)" href="#chartkit.bar_chart.BarChart.draw">draw</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            BAR_SIZE (chartkit.bar_chart.BarChart.BAR_SIZE)" href="#chartkit.bar_chart.BarChart.BAR_SIZE">BAR_SIZE</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            horizontal_from (chartkit.bar_chart.BarChart.horizontal_from)" href="#chartkit.bar_chart.BarChart.horizontal_from">horizontal_from</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.bar_chart.BarChart.BAR_SIZE" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">BAR_SIZE</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">BAR_SIZE</span> <span class="o">=</span> <span class="mf">0.6</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.bar_chart.BarChart.horizontal_from" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">horizontal_from</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">horizontal_from</span> <span class="o">=</span> <span class="n">horizontal_from</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="chartkit.bar_chart.BarChart.figsize" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">figsize</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">figsize</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="chartkit.bar_chart.BarChart.draw" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">draw</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">draw</span><span class="p">(</span><span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">schema</span><span class="p">:</span> <span class="n">Schema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="chartkit.chart.Chart" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">Chart</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">Chart</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span> <span class="o">=</span> <span class="n">DEFAULT_THEME</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="abc.ABC">ABC</span></code></p>
+
+
+
+        <p>Draws one table as one figure.</p>
+<p><em>Pattern: Template Method.</em> :meth:<code>render</code> does what is the same for every
+chart: types the columns with the schema, applies the theme, sets the
+title. Subclasses only implement :meth:<code>draw</code>: the marks and axis labels.</p>
+<p>A chart knows column names, not files: saving and naming the figure is
+left to the caller.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>x</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>column on the horizontal axis (the category axis for bars).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>y</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>column with the values.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>theme</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            Theme (chartkit.theme.Theme)" href="#chartkit.theme.Theme">Theme</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>how the chart looks.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="chartkit.theme.DEFAULT_THEME">DEFAULT_THEME</span></code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            render (chartkit.chart.Chart.render)" href="#chartkit.chart.Chart.render">render</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Draw <code>data</code> and return the figure, to be saved and closed by the caller.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            title_pad (chartkit.chart.Chart.title_pad)" href="#chartkit.chart.Chart.title_pad">title_pad</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Space between the title and the plot; subclasses may need more.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            figsize (chartkit.chart.Chart.figsize)" href="#chartkit.chart.Chart.figsize">figsize</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Size of the figure; subclasses may adapt it to the data.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            draw (chartkit.chart.Chart.draw)" href="#chartkit.chart.Chart.draw">draw</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Draw the marks of <code>data</code> on <code>ax</code> and label the axes.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            x (chartkit.chart.Chart.x)" href="#chartkit.chart.Chart.x">x</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            y (chartkit.chart.Chart.y)" href="#chartkit.chart.Chart.y">y</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            theme (chartkit.chart.Chart.theme)" href="#chartkit.chart.Chart.theme">theme</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.chart.Chart.x" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">x</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.chart.Chart.y" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">y</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">y</span> <span class="o">=</span> <span class="n">y</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.chart.Chart.theme" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">theme</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">theme</span> <span class="o">=</span> <span class="n">theme</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="chartkit.chart.Chart.render" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">render</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">render</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">schema</span><span class="p">:</span> <span class="n">Schema</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Figure</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Draw <code>data</code> and return the figure, to be saved and closed by the caller.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the table to draw.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>schema</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            Schema (tabular.Schema)" href="tabular.html#tabular.schema.Schema">Schema</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>kind, label, unit and order of the columns. Without it,
+columns keep their names and types.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>title</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>title of the figure.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="chartkit.chart.Chart.title_pad" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">title_pad</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">title_pad</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">float</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Space between the title and the plot; subclasses may need more.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="chartkit.chart.Chart.figsize" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">figsize</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">figsize</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Size of the figure; subclasses may adapt it to the data.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="chartkit.chart.Chart.draw" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">draw</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">draw</span><span class="p">(</span><span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">schema</span><span class="p">:</span> <span class="n">Schema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Draw the marks of <code>data</code> on <code>ax</code> and label the axes.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="chartkit.line_chart.LineChart" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">LineChart</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">LineChart</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">series</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span> <span class="o">=</span> <span class="n">DEFAULT_THEME</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            Chart (chartkit.chart.Chart)" href="#chartkit.chart.Chart">Chart</a></code></p>
+
+
+
+        <p>Values along an ordered axis (years, days), as lines with markers.</p>
+<p>With <code>series</code>, each value of that column is a separate line, coloured in
+the fixed order of the theme palette, listed in a legend and labelled at
+its end. Integer axes (years) get one tick per value. Date axes get compact
+date labels.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>x</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the column along the horizontal axis.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>y</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the value column.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>series</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>column whose values are drawn as separate lines, or <code>None</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>theme</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            Theme (chartkit.theme.Theme)" href="#chartkit.theme.Theme">Theme</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>how the chart looks.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="chartkit.theme.DEFAULT_THEME">DEFAULT_THEME</span></code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            title_pad (chartkit.line_chart.LineChart.title_pad)" href="#chartkit.line_chart.LineChart.title_pad">title_pad</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            draw (chartkit.line_chart.LineChart.draw)" href="#chartkit.line_chart.LineChart.draw">draw</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            series (chartkit.line_chart.LineChart.series)" href="#chartkit.line_chart.LineChart.series">series</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.line_chart.LineChart.series" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">series</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">series</span> <span class="o">=</span> <span class="n">series</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="chartkit.line_chart.LineChart.title_pad" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">title_pad</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">title_pad</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">float</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="chartkit.line_chart.LineChart.draw" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">draw</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">draw</span><span class="p">(</span><span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">schema</span><span class="p">:</span> <span class="n">Schema</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="chartkit.theme.Theme" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">Theme</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">Theme</span><span class="p">(</span><span class="n">palette</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'#2a78d6'</span><span class="p">,</span> <span class="s1">'#eb6834'</span><span class="p">,</span> <span class="s1">'#1baf7a'</span><span class="p">,</span> <span class="s1">'#eda100'</span><span class="p">,</span> <span class="s1">'#e87ba4'</span><span class="p">,</span> <span class="s1">'#008300'</span><span class="p">,</span> <span class="s1">'#6250d6'</span><span class="p">,</span> <span class="s1">'#e34948'</span><span class="p">),</span> <span class="n">surface</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#fcfcfb'</span><span class="p">,</span> <span class="n">ink</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#0b0b0b'</span><span class="p">,</span> <span class="n">ink_secondary</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#52514e'</span><span class="p">,</span> <span class="n">ink_muted</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#898781'</span><span class="p">,</span> <span class="n">grid</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#e1e0d9'</span><span class="p">,</span> <span class="n">baseline</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#c3c2b7'</span><span class="p">,</span> <span class="n">font_family</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'Segoe UI'</span><span class="p">,</span> <span class="s1">'Helvetica'</span><span class="p">,</span> <span class="s1">'Arial'</span><span class="p">,</span> <span class="s1">'DejaVu Sans'</span><span class="p">),</span> <span class="n">title_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">13</span><span class="p">,</span> <span class="n">text_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">figsize</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">),</span> <span class="n">dpi</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">150</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>How every chart looks: colours, text, grid and size.</p>
+<p>The default values are a colour-blind-safe categorical palette and a light,
+quiet frame, so the data stands out. Replace the theme to restyle every
+chart at once.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            palette (chartkit.theme.Theme.palette)" href="#chartkit.theme.Theme.palette">palette</a></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>series colours, used in this fixed order and never cycled.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            surface (chartkit.theme.Theme.surface)" href="#chartkit.theme.Theme.surface">surface</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>background colour.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            ink (chartkit.theme.Theme.ink)" href="#chartkit.theme.Theme.ink">ink</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>colour of titles.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            ink_secondary (chartkit.theme.Theme.ink_secondary)" href="#chartkit.theme.Theme.ink_secondary">ink_secondary</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>colour of axis labels, values and legends.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            ink_muted (chartkit.theme.Theme.ink_muted)" href="#chartkit.theme.Theme.ink_muted">ink_muted</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>colour of tick labels.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            grid (chartkit.theme.Theme.grid)" href="#chartkit.theme.Theme.grid">grid</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>colour of the grid lines.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            baseline (chartkit.theme.Theme.baseline)" href="#chartkit.theme.Theme.baseline">baseline</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>colour of the zero line and of the axes.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            font_family (chartkit.theme.Theme.font_family)" href="#chartkit.theme.Theme.font_family">font_family</a></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>font families, in order of preference.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            title_size (chartkit.theme.Theme.title_size)" href="#chartkit.theme.Theme.title_size">title_size</a></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>font size of the title.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            text_size (chartkit.theme.Theme.text_size)" href="#chartkit.theme.Theme.text_size">text_size</a></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>font size of every other text.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            figsize (chartkit.theme.Theme.figsize)" href="#chartkit.theme.Theme.figsize">figsize</a></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="float">float</span>, <span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>default figure size in inches.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            dpi (chartkit.theme.Theme.dpi)" href="#chartkit.theme.Theme.dpi">dpi</a></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>resolution of the saved image.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            installed_fonts (chartkit.theme.Theme.installed_fonts)" href="#chartkit.theme.Theme.installed_fonts">installed_fonts</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The families of <code>font_family</code> installed on this machine, in order.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            context (chartkit.theme.Theme.context)" href="#chartkit.theme.Theme.context">context</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>A matplotlib context that applies the theme to the charts drawn inside it.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.palette" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">palette</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">palette</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'#2a78d6'</span><span class="p">,</span> <span class="s1">'#eb6834'</span><span class="p">,</span> <span class="s1">'#1baf7a'</span><span class="p">,</span> <span class="s1">'#eda100'</span><span class="p">,</span> <span class="s1">'#e87ba4'</span><span class="p">,</span> <span class="s1">'#008300'</span><span class="p">,</span> <span class="s1">'#6250d6'</span><span class="p">,</span> <span class="s1">'#e34948'</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.surface" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">surface</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">surface</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#fcfcfb'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.ink" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">ink</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">ink</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#0b0b0b'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.ink_secondary" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">ink_secondary</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">ink_secondary</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#52514e'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.ink_muted" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">ink_muted</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">ink_muted</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#898781'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.grid" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">grid</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">grid</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#e1e0d9'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.baseline" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">baseline</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">baseline</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'#c3c2b7'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.font_family" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">font_family</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">font_family</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'Segoe UI'</span><span class="p">,</span> <span class="s1">'Helvetica'</span><span class="p">,</span> <span class="s1">'Arial'</span><span class="p">,</span> <span class="s1">'DejaVu Sans'</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.title_size" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">title_size</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">title_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">13</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.text_size" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">text_size</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">text_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.figsize" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">figsize</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">figsize</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="chartkit.theme.Theme.dpi" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">dpi</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">dpi</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">150</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="chartkit.theme.Theme.installed_fonts" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">installed_fonts</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">installed_fonts</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The families of <code>font_family</code> installed on this machine, in order.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="chartkit.theme.Theme.context" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">context</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">context</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">AbstractContextManager</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A matplotlib context that applies the theme to the charts drawn inside it.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "toc.integrate", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/docmaker.js"></script>
+      
+    
+  </body>
+</html>

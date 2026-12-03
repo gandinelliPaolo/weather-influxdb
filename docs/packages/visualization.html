@@ -1,0 +1,2031 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="tabular.html">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>visualization - weather-influxdb</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/docmaker.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#visualization" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="weather-influxdb" class="md-header__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            weather-influxdb
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              visualization
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../doc/1_introduction/overview.html" class="md-tabs__link">
+          
+  
+  
+  Read the project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../xray/index.html" class="md-tabs__link">
+          
+  
+  
+  Explore the code
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="weather-influxdb" class="md-nav__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    weather-influxdb
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read the project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Read the project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/1_introduction/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/2_data/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/3_results/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the code
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explore the code
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xray/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Packages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="app.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="chartkit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chartkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="clustering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="configkit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    configkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="influx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    influx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingestion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ingestion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="queries.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tabular.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tabular
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    visualization
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="visualization.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weather_influx.visualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;visualization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" visualization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.chart_drawer.ChartDrawer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ChartDrawer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" ChartDrawer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.chart_drawer.ChartDrawer.queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;queries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.chart_drawer.ChartDrawer.clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;clusters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.chart_drawer.ChartDrawer.registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;registry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.chart_drawer.ChartDrawer.output_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;output_dir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.chart_drawer.ChartDrawer.draw_queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;draw_queries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.chart_drawer.ChartDrawer.draw_clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;draw_clusters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.chart_registry.ChartRegistry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ChartRegistry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" ChartRegistry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.chart_registry.ChartRegistry.for_query_result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;for_query_result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.chart_registry.ChartRegistry.for_cluster_result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;for_cluster_result
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.plotter.Plotter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Plotter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" Plotter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.plotter.Plotter.chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;chart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.plotter.Plotter.title" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;title
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.plotter.Plotter.group_by" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;group_by
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.visualization.plotter.Plotter.plot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;plot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="visualization">visualization</h1>
+<div class="docmaker-picture">
+<svg width="608pt" height="346pt"
+ viewBox="0.00 0.00 608.00 346.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 328)">
+<title>classes_weather_influx_visualization</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-328 589.88,-328 589.88,18 -18,18"/>
+<!-- weather_influx.visualization.chart_drawer.ChartDrawer -->
+<g id="node1" class="node">
+<title>weather_influx.visualization.chart_drawer.ChartDrawer</title>
+<g id="a_node1"><a xlink:href="#weather_influx.visualization.chart_drawer.ChartDrawer" xlink:title="weather_influx.visualization.chart_drawer.ChartDrawer" target="_top">
+<path fill="#f6fafd" stroke="none" d="M12,-167C12,-167 263,-167 263,-167 269,-167 275,-173 275,-179 275,-179 275,-298 275,-298 275,-304 269,-310 263,-310 263,-310 12,-310 12,-310 6,-310 0,-304 0,-298 0,-298 0,-179 0,-179 0,-173 6,-167 12,-167"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-282 0,-282 275,-282 275,-282 0,-282"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-210 0,-210 275,-210 275,-210 0,-210"/>
+<path fill="none" stroke="#9fc2ed" d="M12,-167C12,-167 263,-167 263,-167 269,-167 275,-173 275,-179 275,-179 275,-298 275,-298 275,-304 269,-310 263,-310 263,-310 12,-310 12,-310 6,-310 0,-304 0,-298 0,-298 0,-179 0,-179 0,-173 6,-167 12,-167"/>
+<polygon fill="#dfebf9" stroke="none" points="1,-282 1,-309 274,-309 274,-282 1,-282"/>
+<text xml:space="preserve" text-anchor="start" x="104.12" y="-293.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">ChartDrawer</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-264" font-family="Segoe UI" font-size="11.00" fill="#374151">clusters : TableRepository</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-249" font-family="Segoe UI" font-size="11.00" fill="#374151">output_dir : Path</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-234" font-family="Segoe UI" font-size="11.00" fill="#374151">queries : TableRepository</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-219" font-family="Segoe UI" font-size="11.00" fill="#374151">registry</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-192" font-family="Segoe UI" font-size="11.00" fill="#374151">draw_clusters(): list[Path]</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-177" font-family="Segoe UI" font-size="11.00" fill="#374151">draw_queries(query_ids: Iterable[int] | None): list[Path]</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.visualization.chart_registry.ChartRegistry -->
+<g id="node2" class="node">
+<title>weather_influx.visualization.chart_registry.ChartRegistry</title>
+<g id="a_node2"><a xlink:href="#weather_influx.visualization.chart_registry.ChartRegistry" xlink:title="weather_influx.visualization.chart_registry.ChartRegistry" target="_top">
+<path fill="#f6fafd" stroke="none" d="M41.25,-21C41.25,-21 233.75,-21 233.75,-21 239.75,-21 245.75,-27 245.75,-33 245.75,-33 245.75,-80 245.75,-80 245.75,-86 239.75,-92 233.75,-92 233.75,-92 41.25,-92 41.25,-92 35.25,-92 29.25,-86 29.25,-80 29.25,-80 29.25,-33 29.25,-33 29.25,-27 35.25,-21 41.25,-21"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="29.25,-64 29.25,-64 245.75,-64 245.75,-64 29.25,-64"/>
+<path fill="none" stroke="#9fc2ed" d="M41.25,-21C41.25,-21 233.75,-21 233.75,-21 239.75,-21 245.75,-27 245.75,-33 245.75,-33 245.75,-80 245.75,-80 245.75,-86 239.75,-92 233.75,-92 233.75,-92 41.25,-92 41.25,-92 35.25,-92 29.25,-86 29.25,-80 29.25,-80 29.25,-33 29.25,-33 29.25,-27 35.25,-21 41.25,-21"/>
+<polygon fill="#dfebf9" stroke="none" points="30.25,-64 30.25,-91 244.75,-91 244.75,-64 30.25,-64"/>
+<text xml:space="preserve" text-anchor="start" x="102.25" y="-75.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">ChartRegistry</text>
+<text xml:space="preserve" text-anchor="start" x="36.25" y="-46" font-family="Segoe UI" font-size="11.00" fill="#374151">for_cluster_result(): Plotter</text>
+<text xml:space="preserve" text-anchor="start" x="36.25" y="-31" font-family="Segoe UI" font-size="11.00" fill="#374151">for_query_result(name: str): Plotter | None</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.visualization.chart_registry.ChartRegistry&#45;&gt;weather_influx.visualization.chart_drawer.ChartDrawer -->
+<g id="edge1" class="edge">
+<title>weather_influx.visualization.chart_registry.ChartRegistry&#45;&gt;weather_influx.visualization.chart_drawer.ChartDrawer</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M137.5,-91.59C137.5,-91.59 137.5,-151.27 137.5,-151.27"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="137.5,-151.51 142.3,-158.71 137.5,-165.91 132.7,-158.71 137.5,-151.51"/>
+<text xml:space="preserve" text-anchor="middle" x="122.88" y="-112.88" font-family="Segoe UI" font-size="9.00" fill="#6b7280">registry</text>
+</g>
+<!-- weather_influx.visualization.plotter.Plotter -->
+<g id="node3" class="node">
+<title>weather_influx.visualization.plotter.Plotter</title>
+<g id="a_node3"><a xlink:href="#weather_influx.visualization.plotter.Plotter" xlink:title="weather_influx.visualization.plotter.Plotter" target="_top">
+<path fill="#f6fafd" stroke="none" d="M287.12,0C287.12,0 559.88,0 559.88,0 565.88,0 571.88,-6 571.88,-12 571.88,-12 571.88,-101 571.88,-101 571.88,-107 565.88,-113 559.88,-113 559.88,-113 287.12,-113 287.12,-113 281.12,-113 275.12,-107 275.12,-101 275.12,-101 275.12,-12 275.12,-12 275.12,-6 281.12,0 287.12,0"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="275.12,-85 275.12,-85 571.88,-85 571.88,-85 275.12,-85"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="275.12,-28 275.12,-28 571.88,-28 571.88,-28 275.12,-28"/>
+<path fill="none" stroke="#9fc2ed" d="M287.12,0C287.12,0 559.88,0 559.88,0 565.88,0 571.88,-6 571.88,-12 571.88,-12 571.88,-101 571.88,-101 571.88,-107 565.88,-113 559.88,-113 559.88,-113 287.12,-113 287.12,-113 281.12,-113 275.12,-107 275.12,-101 275.12,-101 275.12,-12 275.12,-12 275.12,-6 281.12,0 287.12,0"/>
+<polygon fill="#dfebf9" stroke="none" points="276.12,-85 276.12,-112 570.88,-112 570.88,-85 276.12,-85"/>
+<text xml:space="preserve" text-anchor="start" x="405.5" y="-96.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">Plotter</text>
+<text xml:space="preserve" text-anchor="start" x="282.12" y="-67" font-family="Segoe UI" font-size="11.00" fill="#374151">chart : Chart</text>
+<text xml:space="preserve" text-anchor="start" x="282.12" y="-52" font-family="Segoe UI" font-size="11.00" fill="#374151">group_by : tuple</text>
+<text xml:space="preserve" text-anchor="start" x="282.12" y="-37" font-family="Segoe UI" font-size="11.00" fill="#374151">title : str</text>
+<text xml:space="preserve" text-anchor="start" x="282.12" y="-10" font-family="Segoe UI" font-size="11.00" fill="#374151">plot(table: Table, output_dir: str | os.PathLike[str]): list[Path]</text>
+</a>
+</g>
+</g>
+</g>
+</svg>
+</div>
+
+<h2 id="api">API</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="weather_influx.visualization"></a>
+    <div class="doc doc-contents first">
+
+        <p>Charts of the saved results: a block of its own, reading only result files and its configuration.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.visualization.chart_drawer.ChartDrawer" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">ChartDrawer</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">ChartDrawer</span><span class="p">(</span><span class="n">queries</span><span class="p">:</span> <span class="n">TableRepository</span><span class="p">,</span> <span class="n">clusters</span><span class="p">:</span> <span class="n">TableRepository</span><span class="p">,</span> <span class="n">registry</span><span class="p">:</span> <span class="n">ChartRegistry</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Draws the saved results: the visualization as a program of its own.</p>
+<p>It reads only the result files and the chart configuration: it never
+queries InfluxDB and knows nothing about how a result was computed. Each
+file carries its schema, so labels, units and order are already there.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>queries</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            TableRepository (tabular.TableRepository)" href="tabular.html#tabular.table_repository.TableRepository">TableRepository</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the saved query results.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>clusters</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            TableRepository (tabular.TableRepository)" href="tabular.html#tabular.table_repository.TableRepository">TableRepository</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the saved clustering results.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>registry</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            ChartRegistry (weather_influx.visualization.chart_registry.ChartRegistry)" href="#weather_influx.visualization.chart_registry.ChartRegistry">ChartRegistry</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>which chart draws each result.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_dir</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="os.PathLike">PathLike</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>where the charts go, in <code>queries/</code> and <code>clusters/</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            draw_queries (weather_influx.visualization.chart_drawer.ChartDrawer.draw_queries)" href="#weather_influx.visualization.chart_drawer.ChartDrawer.draw_queries">draw_queries</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Draw the saved results of <code>query_ids</code> (all the queries if omitted).</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            draw_clusters (weather_influx.visualization.chart_drawer.ChartDrawer.draw_clusters)" href="#weather_influx.visualization.chart_drawer.ChartDrawer.draw_clusters">draw_clusters</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Draw every saved clustering result, one chart each.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            queries (weather_influx.visualization.chart_drawer.ChartDrawer.queries)" href="#weather_influx.visualization.chart_drawer.ChartDrawer.queries">queries</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            clusters (weather_influx.visualization.chart_drawer.ChartDrawer.clusters)" href="#weather_influx.visualization.chart_drawer.ChartDrawer.clusters">clusters</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            registry (weather_influx.visualization.chart_drawer.ChartDrawer.registry)" href="#weather_influx.visualization.chart_drawer.ChartDrawer.registry">registry</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            output_dir (weather_influx.visualization.chart_drawer.ChartDrawer.output_dir)" href="#weather_influx.visualization.chart_drawer.ChartDrawer.output_dir">output_dir</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.visualization.chart_drawer.ChartDrawer.queries" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">queries</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">queries</span> <span class="o">=</span> <span class="n">queries</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.visualization.chart_drawer.ChartDrawer.clusters" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">clusters</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">clusters</span> <span class="o">=</span> <span class="n">clusters</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.visualization.chart_drawer.ChartDrawer.registry" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">registry</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">registry</span> <span class="o">=</span> <span class="n">registry</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.visualization.chart_drawer.ChartDrawer.output_dir" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">output_dir</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">output_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.visualization.chart_drawer.ChartDrawer.draw_queries" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">draw_queries</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">draw_queries</span><span class="p">(</span><span class="n">query_ids</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Draw the saved results of <code>query_ids</code> (all the queries if omitted).</p>
+<p>A result without a chart in the configuration, or without rows, is skipped.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.visualization.chart_drawer.ChartDrawer.draw_clusters" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">draw_clusters</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">draw_clusters</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Draw every saved clustering result, one chart each.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.visualization.chart_registry.ChartRegistry" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">ChartRegistry</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">ChartRegistry</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">ConfigSource</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Which chart draws each saved result, as listed in the configuration.</p>
+<p>The configuration has one entry for each query result that is drawn, by
+its name, and a single entry for every clustering result::</p>
+<pre><code>{"queries": {
+    "q3_rain_peak": {"chart": "chartkit.BarChart",
+                     "params": {"x": "city", "y": "rain"},
+                     "title": "Rainy hours on the rainiest day - {season}"}
+ },
+ "clusters": {"chart": "chartkit.LineChart",
+              "params": {"x": "year", "y": "centroid", "series": "cluster"},
+              "title": "Recurring values - {country}, {season}"}}
+</code></pre>
+<p>The seasonal versions of a query result (<code>q3_rain_peak_winter</code>) use the
+entry of the result (<code>q3_rain_peak</code>). Every plotter is created when the
+registry is created, so a wrong chart class or parameter is reported at
+once.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>config</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            ConfigSource (configkit.ConfigSource)" href="configkit.html#configkit.config_source.ConfigSource">ConfigSource</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the configuration (usually <code>config/charts.json</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="KeyError">KeyError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if <code>queries</code> or <code>clusters</code> is missing.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>(<span title="ImportError">ImportError</span>, <span title="TypeError">TypeError</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if an entry names a class that does not exist
+or is not a <code>Chart</code>, or gives wrong parameters.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            for_query_result (weather_influx.visualization.chart_registry.ChartRegistry.for_query_result)" href="#weather_influx.visualization.chart_registry.ChartRegistry.for_query_result">for_query_result</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The plotter of the query result <code>name</code>; <code>None</code> if it is not drawn.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            for_cluster_result (weather_influx.visualization.chart_registry.ChartRegistry.for_cluster_result)" href="#weather_influx.visualization.chart_registry.ChartRegistry.for_cluster_result">for_cluster_result</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The plotter of every clustering result.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.visualization.chart_registry.ChartRegistry.for_query_result" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">for_query_result</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">for_query_result</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Plotter</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The plotter of the query result <code>name</code>; <code>None</code> if it is not drawn.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.visualization.chart_registry.ChartRegistry.for_cluster_result" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">for_cluster_result</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">for_cluster_result</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Plotter</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The plotter of every clustering result.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.visualization.plotter.Plotter" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">Plotter</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">Plotter</span><span class="p">(</span><span class="n">chart</span><span class="p">:</span> <span class="n">Chart</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">group_by</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Draws a table as PNG files: one chart, or one per group of rows.</p>
+<p>The file names come from the table: <code>&lt;table name&gt;.png</code>, or, when the
+rows are split into groups, <code>&lt;table name&gt;/&lt;group values&gt;.png</code>. Results
+of different seasons have different table names, so their charts never
+overwrite each other.</p>
+<p>The title is a template filled with the values that are the same on
+every row of the chart, such as <code>{city}</code> in a chart of one city or
+<code>{season}</code> in a seasonal result; <code>{season}</code> is <code>all seasons</code> when the data
+is not restricted to a season, and <code>{month_name}</code> is added when there is
+a <code>month</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>chart</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            Chart (chartkit.Chart)" href="chartkit.html#chartkit.chart.Chart">Chart</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>draws one group of rows.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>title</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>template of the title, such as <code>"Average temperature - {city}"</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>group_by</code>
+            </td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the columns whose values split the rows into one chart each.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            plot (weather_influx.visualization.plotter.Plotter.plot)" href="#weather_influx.visualization.plotter.Plotter.plot">plot</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Write the charts of <code>table</code> under <code>output_dir</code> and return their paths.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            chart (weather_influx.visualization.plotter.Plotter.chart)" href="#weather_influx.visualization.plotter.Plotter.chart">chart</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            title (weather_influx.visualization.plotter.Plotter.title)" href="#weather_influx.visualization.plotter.Plotter.title">title</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            group_by (weather_influx.visualization.plotter.Plotter.group_by)" href="#weather_influx.visualization.plotter.Plotter.group_by">group_by</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.visualization.plotter.Plotter.chart" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">chart</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">chart</span> <span class="o">=</span> <span class="n">chart</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.visualization.plotter.Plotter.title" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">title</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">title</span> <span class="o">=</span> <span class="n">title</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.visualization.plotter.Plotter.group_by" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">group_by</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">group_by</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">group_by</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.visualization.plotter.Plotter.plot" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">plot</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">plot</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">Table</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Write the charts of <code>table</code> under <code>output_dir</code> and return their paths.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "toc.integrate", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/docmaker.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4165 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="ingestion.html">
+      
+      
+        <link rel="next" href="tabular.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>queries - weather-influxdb</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/docmaker.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#queries" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="weather-influxdb" class="md-header__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            weather-influxdb
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              queries
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../doc/1_introduction/overview.html" class="md-tabs__link">
+          
+  
+  
+  Read the project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../xray/index.html" class="md-tabs__link">
+          
+  
+  
+  Explore the code
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="weather-influxdb" class="md-nav__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    weather-influxdb
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read the project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Read the project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/1_introduction/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/2_data/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/3_results/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the code
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explore the code
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xray/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Packages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="app.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="chartkit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chartkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="clustering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="configkit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    configkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="influx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    influx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingestion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ingestion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    queries
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="queries.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weather_influx.queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;queries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" queries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;AnnualHumidityQuery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" AnnualHumidityQuery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.query_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;query_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;measurement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.ANNUAL" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;ANNUAL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;schemas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.flux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;flux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.parse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;parse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.derive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;derive
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;DailyHumidityVariationQuery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" DailyHumidityVariationQuery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.query_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;query_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;measurement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.seasonal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;seasonal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;schemas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;year
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.month" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;month
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.flux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;flux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.parse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;parse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;MonthlyTemperatureQuery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" MonthlyTemperatureQuery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.query_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;query_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;measurement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.seasonal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;seasonal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.TRENDS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;TRENDS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;schemas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.slope_threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;slope_threshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.flux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;flux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.parse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;parse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.derive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;derive
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;QueryDefinition
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" QueryDefinition">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.SEASON" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;SEASON
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.query_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;query_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;measurement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.seasonal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;seasonal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;schemas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.main_key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;main_key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.name_for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;name_for
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.season_tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;season_tag
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.flux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;flux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.parse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;parse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_definition.QueryDefinition.derive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;derive
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_registry.QueryRegistry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;QueryRegistry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" QueryRegistry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_registry.QueryRegistry.ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;ids
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.query_registry.QueryRegistry.get_definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;get_definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;RainyDayPeakQuery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" RainyDayPeakQuery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.query_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;query_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;measurement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;schemas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;year
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.flux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;flux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.parse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;parse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;SeasonalTemperatureQuery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" SeasonalTemperatureQuery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.query_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;query_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;measurement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.seasonal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;seasonal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;schemas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.flux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;flux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.parse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;parse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tabular.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tabular
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="visualization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="queries">queries</h1>
+<div class="docmaker-picture">
+<svg width="1644pt" height="502pt"
+ viewBox="0.00 0.00 1644.00 502.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 484)">
+<title>classes_weather_influx_queries</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-484 1626.25,-484 1626.25,18 -18,18"/>
+<!-- weather_influx.queries.annual_humidity_query.AnnualHumidityQuery -->
+<g id="node1" class="node">
+<title>weather_influx.queries.annual_humidity_query.AnnualHumidityQuery</title>
+<g id="a_node1"><a xlink:href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery" xlink:title="weather_influx.queries.annual_humidity_query.AnnualHumidityQuery" target="_top">
+<path fill="#f6fafd" stroke="none" d="M12,-15C12,-15 250.25,-15 250.25,-15 256.25,-15 262.25,-21 262.25,-27 262.25,-27 262.25,-161 262.25,-161 262.25,-167 256.25,-173 250.25,-173 250.25,-173 12,-173 12,-173 6,-173 0,-167 0,-161 0,-161 0,-27 0,-27 0,-21 6,-15 12,-15"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-145 0,-145 262.25,-145 262.25,-145 0,-145"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-73 0,-73 262.25,-73 262.25,-73 0,-73"/>
+<path fill="none" stroke="#9fc2ed" d="M12,-15C12,-15 250.25,-15 250.25,-15 256.25,-15 262.25,-21 262.25,-27 262.25,-27 262.25,-161 262.25,-161 262.25,-167 256.25,-173 250.25,-173 250.25,-173 12,-173 12,-173 6,-173 0,-167 0,-161 0,-161 0,-27 0,-27 0,-21 6,-15 12,-15"/>
+<polygon fill="#dfebf9" stroke="none" points="1,-145 1,-172 261.25,-172 261.25,-145 1,-145"/>
+<text xml:space="preserve" text-anchor="start" x="73" y="-156.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">AnnualHumidityQuery</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-127" font-family="Segoe UI" font-size="11.00" fill="#374151">ANNUAL : Schema</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-112" font-family="Segoe UI" font-size="11.00" fill="#374151">measurement : str</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-97" font-family="Segoe UI" font-size="11.00" fill="#374151">query_id : int</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-82" font-family="Segoe UI" font-size="11.00" fill="#374151">schemas : dict</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-55" font-family="Segoe UI" font-size="11.00" fill="#374151">derive(main: pd.DataFrame): dict[str, pd.DataFrame]</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-40" font-family="Segoe UI" font-size="11.00" fill="#374151">flux(bucket: str, season: str | None): str</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-25" font-family="Segoe UI" font-size="11.00" fill="#374151">parse(records: list[FluxRecord]): pd.DataFrame</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.queries.query_definition.QueryDefinition -->
+<g id="node4" class="node">
+<title>weather_influx.queries.query_definition.QueryDefinition</title>
+<g id="a_node4"><a xlink:href="#weather_influx.queries.query_definition.QueryDefinition" xlink:title="weather_influx.queries.query_definition.QueryDefinition" target="_top">
+<path fill="#f6fafd" stroke="none" d="M568,-242C568,-242 806.25,-242 806.25,-242 812.25,-242 818.25,-248 818.25,-254 818.25,-254 818.25,-454 818.25,-454 818.25,-460 812.25,-466 806.25,-466 806.25,-466 568,-466 568,-466 562,-466 556,-460 556,-454 556,-454 556,-254 556,-254 556,-248 562,-242 568,-242"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="556,-438 556,-438 818.25,-438 818.25,-438 556,-438"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="556,-321 556,-321 818.25,-321 818.25,-321 556,-321"/>
+<path fill="none" stroke="#9fc2ed" d="M568,-242C568,-242 806.25,-242 806.25,-242 812.25,-242 818.25,-248 818.25,-254 818.25,-254 818.25,-454 818.25,-454 818.25,-460 812.25,-466 806.25,-466 806.25,-466 568,-466 568,-466 562,-466 556,-460 556,-454 556,-454 556,-254 556,-254 556,-248 562,-242 568,-242"/>
+<polygon fill="#dfebf9" stroke="none" points="557,-438 557,-465 817.25,-465 817.25,-438 557,-438"/>
+<text xml:space="preserve" text-anchor="start" x="645.12" y="-449.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">QueryDefinition</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-420" font-family="Segoe UI" font-size="11.00" fill="#374151">SEASON : Column</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-405" font-family="Segoe UI" font-size="11.00" fill="#374151">database : InfluxDatabase</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-390" font-family="Segoe UI" font-size="11.00" fill="#374151">main_key : str</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-375" font-family="Segoe UI" font-size="11.00" fill="#374151">measurement : str</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-360" font-family="Segoe UI" font-size="11.00" fill="#374151">query_id : int</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-345" font-family="Segoe UI" font-size="11.00" fill="#374151">schemas : dict[str, Schema]</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-330" font-family="Segoe UI" font-size="11.00" fill="#374151">seasonal : bool</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-305.55" font-family="Segoe UI" font-size="11.00" fill="#374151">derive(main: pd.DataFrame): dict[str, pd.DataFrame]</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-294.55" font-family="Segoe UI" font-style="italic" font-size="11.00" fill="#374151">flux</text>
+<text xml:space="preserve" text-anchor="start" x="580.25" y="-294.55" font-family="Segoe UI" font-size="11.00" fill="#374151">(bucket: str, season: str | None): str</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-283.55" font-family="Segoe UI" font-size="11.00" fill="#374151">name_for(key: str, season: str | None): str</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-272.55" font-family="Segoe UI" font-style="italic" font-size="11.00" fill="#374151">parse</text>
+<text xml:space="preserve" text-anchor="start" x="588.5" y="-272.55" font-family="Segoe UI" font-size="11.00" fill="#374151">(records: list[FluxRecord]): pd.DataFrame</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-261.55" font-family="Segoe UI" font-size="11.00" fill="#374151">run(season: str | None): list[Table]</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-250.55" font-family="Segoe UI" font-size="11.00" fill="#374151">season_tag(season: str | None): str | None</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.queries.annual_humidity_query.AnnualHumidityQuery&#45;&gt;weather_influx.queries.query_definition.QueryDefinition -->
+<g id="edge1" class="edge">
+<title>weather_influx.queries.annual_humidity_query.AnnualHumidityQuery&#45;&gt;weather_influx.queries.query_definition.QueryDefinition</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M131.12,-172.81C131.12,-260.8 131.12,-391 131.12,-391 131.12,-391 541.64,-391 541.64,-391"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="541.64,-395.2 553.64,-391 541.64,-386.8 541.64,-395.2"/>
+</g>
+<!-- weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery -->
+<g id="node2" class="node">
+<title>weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery</title>
+<g id="a_node2"><a xlink:href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery" xlink:title="weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery" target="_top">
+<path fill="#f6fafd" stroke="none" d="M303.5,-7.5C303.5,-7.5 514.75,-7.5 514.75,-7.5 520.75,-7.5 526.75,-13.5 526.75,-19.5 526.75,-19.5 526.75,-168.5 526.75,-168.5 526.75,-174.5 520.75,-180.5 514.75,-180.5 514.75,-180.5 303.5,-180.5 303.5,-180.5 297.5,-180.5 291.5,-174.5 291.5,-168.5 291.5,-168.5 291.5,-19.5 291.5,-19.5 291.5,-13.5 297.5,-7.5 303.5,-7.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="291.5,-152.5 291.5,-152.5 526.75,-152.5 526.75,-152.5 291.5,-152.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="291.5,-50.5 291.5,-50.5 526.75,-50.5 526.75,-50.5 291.5,-50.5"/>
+<path fill="none" stroke="#9fc2ed" d="M303.5,-7.5C303.5,-7.5 514.75,-7.5 514.75,-7.5 520.75,-7.5 526.75,-13.5 526.75,-19.5 526.75,-19.5 526.75,-168.5 526.75,-168.5 526.75,-174.5 520.75,-180.5 514.75,-180.5 514.75,-180.5 303.5,-180.5 303.5,-180.5 297.5,-180.5 291.5,-174.5 291.5,-168.5 291.5,-168.5 291.5,-19.5 291.5,-19.5 291.5,-13.5 297.5,-7.5 303.5,-7.5"/>
+<polygon fill="#dfebf9" stroke="none" points="292.5,-152.5 292.5,-179.5 525.75,-179.5 525.75,-152.5 292.5,-152.5"/>
+<text xml:space="preserve" text-anchor="start" x="332.62" y="-164.05" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">DailyHumidityVariationQuery</text>
+<text xml:space="preserve" text-anchor="start" x="298.5" y="-134.5" font-family="Segoe UI" font-size="11.00" fill="#374151">measurement : str</text>
+<text xml:space="preserve" text-anchor="start" x="298.5" y="-119.5" font-family="Segoe UI" font-size="11.00" fill="#374151">month : int</text>
+<text xml:space="preserve" text-anchor="start" x="298.5" y="-104.5" font-family="Segoe UI" font-size="11.00" fill="#374151">query_id : int</text>
+<text xml:space="preserve" text-anchor="start" x="298.5" y="-89.5" font-family="Segoe UI" font-size="11.00" fill="#374151">schemas : dict</text>
+<text xml:space="preserve" text-anchor="start" x="298.5" y="-74.5" font-family="Segoe UI" font-size="11.00" fill="#374151">seasonal : bool</text>
+<text xml:space="preserve" text-anchor="start" x="298.5" y="-59.5" font-family="Segoe UI" font-size="11.00" fill="#374151">year : int</text>
+<text xml:space="preserve" text-anchor="start" x="298.5" y="-32.5" font-family="Segoe UI" font-size="11.00" fill="#374151">flux(bucket: str, season: str | None): str</text>
+<text xml:space="preserve" text-anchor="start" x="298.5" y="-17.5" font-family="Segoe UI" font-size="11.00" fill="#374151">parse(records: list[FluxRecord]): pd.DataFrame</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery&#45;&gt;weather_influx.queries.query_definition.QueryDefinition -->
+<g id="edge2" class="edge">
+<title>weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery&#45;&gt;weather_influx.queries.query_definition.QueryDefinition</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M409.12,-180.22C409.12,-242.97 409.12,-317 409.12,-317 409.12,-317 541.84,-317 541.84,-317"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="541.84,-321.2 553.84,-317 541.84,-312.8 541.84,-321.2"/>
+</g>
+<!-- weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery -->
+<g id="node3" class="node">
+<title>weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery</title>
+<g id="a_node3"><a xlink:href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery" xlink:title="weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery" target="_top">
+<path fill="#f6fafd" stroke="none" d="M568,0C568,0 806.25,0 806.25,0 812.25,0 818.25,-6 818.25,-12 818.25,-12 818.25,-176 818.25,-176 818.25,-182 812.25,-188 806.25,-188 806.25,-188 568,-188 568,-188 562,-188 556,-182 556,-176 556,-176 556,-12 556,-12 556,-6 562,0 568,0"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="556,-160 556,-160 818.25,-160 818.25,-160 556,-160"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="556,-58 556,-58 818.25,-58 818.25,-58 556,-58"/>
+<path fill="none" stroke="#9fc2ed" d="M568,0C568,0 806.25,0 806.25,0 812.25,0 818.25,-6 818.25,-12 818.25,-12 818.25,-176 818.25,-176 818.25,-182 812.25,-188 806.25,-188 806.25,-188 568,-188 568,-188 562,-188 556,-182 556,-176 556,-176 556,-12 556,-12 556,-6 562,0 568,0"/>
+<polygon fill="#dfebf9" stroke="none" points="557,-160 557,-187 817.25,-187 817.25,-160 557,-160"/>
+<text xml:space="preserve" text-anchor="start" x="616.25" y="-171.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">MonthlyTemperatureQuery</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-142" font-family="Segoe UI" font-size="11.00" fill="#374151">TRENDS : tuple</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-127" font-family="Segoe UI" font-size="11.00" fill="#374151">measurement : str</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-112" font-family="Segoe UI" font-size="11.00" fill="#374151">query_id : int</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-97" font-family="Segoe UI" font-size="11.00" fill="#374151">schemas : dict</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-82" font-family="Segoe UI" font-size="11.00" fill="#374151">seasonal : bool</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-67" font-family="Segoe UI" font-size="11.00" fill="#374151">slope_threshold : float</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-40" font-family="Segoe UI" font-size="11.00" fill="#374151">derive(main: pd.DataFrame): dict[str, pd.DataFrame]</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-25" font-family="Segoe UI" font-size="11.00" fill="#374151">flux(bucket: str, season: str | None): str</text>
+<text xml:space="preserve" text-anchor="start" x="563" y="-10" font-family="Segoe UI" font-size="11.00" fill="#374151">parse(records: list[FluxRecord]): pd.DataFrame</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery&#45;&gt;weather_influx.queries.query_definition.QueryDefinition -->
+<g id="edge3" class="edge">
+<title>weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery&#45;&gt;weather_influx.queries.query_definition.QueryDefinition</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M687.12,-187.87C687.12,-187.87 687.12,-227.69 687.12,-227.69"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="682.93,-227.69 687.13,-239.69 691.33,-227.69 682.93,-227.69"/>
+</g>
+<!-- weather_influx.queries.query_registry.QueryRegistry -->
+<g id="node5" class="node">
+<title>weather_influx.queries.query_registry.QueryRegistry</title>
+<g id="a_node5"><a xlink:href="#weather_influx.queries.query_registry.QueryRegistry" xlink:title="weather_influx.queries.query_registry.QueryRegistry" target="_top">
+<path fill="#f6fafd" stroke="none" d="M1388,-52.5C1388,-52.5 1596.25,-52.5 1596.25,-52.5 1602.25,-52.5 1608.25,-58.5 1608.25,-64.5 1608.25,-64.5 1608.25,-123.5 1608.25,-123.5 1608.25,-129.5 1602.25,-135.5 1596.25,-135.5 1596.25,-135.5 1388,-135.5 1388,-135.5 1382,-135.5 1376,-129.5 1376,-123.5 1376,-123.5 1376,-64.5 1376,-64.5 1376,-58.5 1382,-52.5 1388,-52.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="1376,-107.5 1376,-107.5 1608.25,-107.5 1608.25,-107.5 1376,-107.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="1376,-80.5 1376,-80.5 1608.25,-80.5 1608.25,-80.5 1376,-80.5"/>
+<path fill="none" stroke="#9fc2ed" d="M1388,-52.5C1388,-52.5 1596.25,-52.5 1596.25,-52.5 1602.25,-52.5 1608.25,-58.5 1608.25,-64.5 1608.25,-64.5 1608.25,-123.5 1608.25,-123.5 1608.25,-129.5 1602.25,-135.5 1596.25,-135.5 1596.25,-135.5 1388,-135.5 1388,-135.5 1382,-135.5 1376,-129.5 1376,-123.5 1376,-123.5 1376,-64.5 1376,-64.5 1376,-58.5 1382,-52.5 1388,-52.5"/>
+<polygon fill="#dfebf9" stroke="none" points="1377,-107.5 1377,-134.5 1607.25,-134.5 1607.25,-107.5 1377,-107.5"/>
+<text xml:space="preserve" text-anchor="start" x="1455.38" y="-119.05" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">QueryRegistry</text>
+<text xml:space="preserve" text-anchor="start" x="1383" y="-89.5" font-family="Segoe UI" font-size="11.00" fill="#374151">ids : list[int]</text>
+<text xml:space="preserve" text-anchor="start" x="1383" y="-62.5" font-family="Segoe UI" font-size="11.00" fill="#374151">get_definition(query_id: int): QueryDefinition</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery -->
+<g id="node6" class="node">
+<title>weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery</title>
+<g id="a_node6"><a xlink:href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery" xlink:title="weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery" target="_top">
+<path fill="#f6fafd" stroke="none" d="M859.5,-22.5C859.5,-22.5 1070.75,-22.5 1070.75,-22.5 1076.75,-22.5 1082.75,-28.5 1082.75,-34.5 1082.75,-34.5 1082.75,-153.5 1082.75,-153.5 1082.75,-159.5 1076.75,-165.5 1070.75,-165.5 1070.75,-165.5 859.5,-165.5 859.5,-165.5 853.5,-165.5 847.5,-159.5 847.5,-153.5 847.5,-153.5 847.5,-34.5 847.5,-34.5 847.5,-28.5 853.5,-22.5 859.5,-22.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="847.5,-137.5 847.5,-137.5 1082.75,-137.5 1082.75,-137.5 847.5,-137.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="847.5,-65.5 847.5,-65.5 1082.75,-65.5 1082.75,-65.5 847.5,-65.5"/>
+<path fill="none" stroke="#9fc2ed" d="M859.5,-22.5C859.5,-22.5 1070.75,-22.5 1070.75,-22.5 1076.75,-22.5 1082.75,-28.5 1082.75,-34.5 1082.75,-34.5 1082.75,-153.5 1082.75,-153.5 1082.75,-159.5 1076.75,-165.5 1070.75,-165.5 1070.75,-165.5 859.5,-165.5 859.5,-165.5 853.5,-165.5 847.5,-159.5 847.5,-153.5 847.5,-153.5 847.5,-34.5 847.5,-34.5 847.5,-28.5 853.5,-22.5 859.5,-22.5"/>
+<polygon fill="#dfebf9" stroke="none" points="848.5,-137.5 848.5,-164.5 1081.75,-164.5 1081.75,-137.5 848.5,-137.5"/>
+<text xml:space="preserve" text-anchor="start" x="912.25" y="-149.05" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">RainyDayPeakQuery</text>
+<text xml:space="preserve" text-anchor="start" x="854.5" y="-119.5" font-family="Segoe UI" font-size="11.00" fill="#374151">measurement : str</text>
+<text xml:space="preserve" text-anchor="start" x="854.5" y="-104.5" font-family="Segoe UI" font-size="11.00" fill="#374151">query_id : int</text>
+<text xml:space="preserve" text-anchor="start" x="854.5" y="-89.5" font-family="Segoe UI" font-size="11.00" fill="#374151">schemas : dict</text>
+<text xml:space="preserve" text-anchor="start" x="854.5" y="-74.5" font-family="Segoe UI" font-size="11.00" fill="#374151">year : int</text>
+<text xml:space="preserve" text-anchor="start" x="854.5" y="-47.5" font-family="Segoe UI" font-size="11.00" fill="#374151">flux(bucket: str, season: str | None): str</text>
+<text xml:space="preserve" text-anchor="start" x="854.5" y="-32.5" font-family="Segoe UI" font-size="11.00" fill="#374151">parse(records: list[FluxRecord]): pd.DataFrame</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery&#45;&gt;weather_influx.queries.query_definition.QueryDefinition -->
+<g id="edge4" class="edge">
+<title>weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery&#45;&gt;weather_influx.queries.query_definition.QueryDefinition</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M965.12,-165.48C965.12,-230.71 965.12,-317 965.12,-317 965.12,-317 832.41,-317 832.41,-317"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="832.41,-312.8 820.41,-317 832.41,-321.2 832.41,-312.8"/>
+</g>
+<!-- weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery -->
+<g id="node7" class="node">
+<title>weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery</title>
+<g id="a_node7"><a xlink:href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery" xlink:title="weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery" target="_top">
+<path fill="#f6fafd" stroke="none" d="M1123.5,-22.5C1123.5,-22.5 1334.75,-22.5 1334.75,-22.5 1340.75,-22.5 1346.75,-28.5 1346.75,-34.5 1346.75,-34.5 1346.75,-153.5 1346.75,-153.5 1346.75,-159.5 1340.75,-165.5 1334.75,-165.5 1334.75,-165.5 1123.5,-165.5 1123.5,-165.5 1117.5,-165.5 1111.5,-159.5 1111.5,-153.5 1111.5,-153.5 1111.5,-34.5 1111.5,-34.5 1111.5,-28.5 1117.5,-22.5 1123.5,-22.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="1111.5,-137.5 1111.5,-137.5 1346.75,-137.5 1346.75,-137.5 1111.5,-137.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="1111.5,-65.5 1111.5,-65.5 1346.75,-65.5 1346.75,-65.5 1111.5,-65.5"/>
+<path fill="none" stroke="#9fc2ed" d="M1123.5,-22.5C1123.5,-22.5 1334.75,-22.5 1334.75,-22.5 1340.75,-22.5 1346.75,-28.5 1346.75,-34.5 1346.75,-34.5 1346.75,-153.5 1346.75,-153.5 1346.75,-159.5 1340.75,-165.5 1334.75,-165.5 1334.75,-165.5 1123.5,-165.5 1123.5,-165.5 1117.5,-165.5 1111.5,-159.5 1111.5,-153.5 1111.5,-153.5 1111.5,-34.5 1111.5,-34.5 1111.5,-28.5 1117.5,-22.5 1123.5,-22.5"/>
+<polygon fill="#dfebf9" stroke="none" points="1112.5,-137.5 1112.5,-164.5 1345.75,-164.5 1345.75,-137.5 1112.5,-137.5"/>
+<text xml:space="preserve" text-anchor="start" x="1157.88" y="-149.05" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">SeasonalTemperatureQuery</text>
+<text xml:space="preserve" text-anchor="start" x="1118.5" y="-119.5" font-family="Segoe UI" font-size="11.00" fill="#374151">measurement : str</text>
+<text xml:space="preserve" text-anchor="start" x="1118.5" y="-104.5" font-family="Segoe UI" font-size="11.00" fill="#374151">query_id : int</text>
+<text xml:space="preserve" text-anchor="start" x="1118.5" y="-89.5" font-family="Segoe UI" font-size="11.00" fill="#374151">schemas : dict</text>
+<text xml:space="preserve" text-anchor="start" x="1118.5" y="-74.5" font-family="Segoe UI" font-size="11.00" fill="#374151">seasonal : bool</text>
+<text xml:space="preserve" text-anchor="start" x="1118.5" y="-47.5" font-family="Segoe UI" font-size="11.00" fill="#374151">flux(bucket: str, season: str | None): str</text>
+<text xml:space="preserve" text-anchor="start" x="1118.5" y="-32.5" font-family="Segoe UI" font-size="11.00" fill="#374151">parse(records: list[FluxRecord]): pd.DataFrame</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery&#45;&gt;weather_influx.queries.query_definition.QueryDefinition -->
+<g id="edge5" class="edge">
+<title>weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery&#45;&gt;weather_influx.queries.query_definition.QueryDefinition</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M1229.12,-165.14C1229.12,-253 1229.12,-391 1229.12,-391 1229.12,-391 832.4,-391 832.4,-391"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="832.4,-386.8 820.4,-391 832.4,-395.2 832.4,-386.8"/>
+</g>
+</g>
+</svg>
+</div>
+
+<h2 id="api">API</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="weather_influx.queries"></a>
+    <div class="doc doc-contents first">
+
+        <p>The analytic queries on InfluxDB: one definition class per query, and a registry.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.queries.annual_humidity_query.AnnualHumidityQuery" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">AnnualHumidityQuery</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">AnnualHumidityQuery</span><span class="p">(</span><span class="n">database</span><span class="p">:</span> <span class="n">InfluxDatabase</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            QueryDefinition (weather_influx.queries.query_definition.QueryDefinition)" href="#weather_influx.queries.query_definition.QueryDefinition">QueryDefinition</a></code></p>
+
+
+
+        <p>Query 5: annual average humidity of each city, and the extreme cities of each year.</p>
+<p>Outputs:</p>
+<ul>
+<li><code>q5_humidity_annual</code>: <code>year</code>, <code>city</code>, <code>average</code>; from InfluxDB.</li>
+<li><code>q5_humidity_highest</code>, <code>q5_humidity_lowest</code>: the city with the
+  highest or lowest average of each year, one row per year.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            flux (weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.flux)" href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.flux">flux</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            parse (weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.parse)" href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.parse">parse</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            derive (weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.derive)" href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.derive">derive</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            query_id (weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.query_id)" href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.query_id">query_id</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            measurement (weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.measurement)" href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.measurement">measurement</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            ANNUAL (weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.ANNUAL)" href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.ANNUAL">ANNUAL</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            schemas (weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.schemas)" href="#weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.schemas">schemas</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.query_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">query_id</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">query_id</span> <span class="o">=</span> <span class="mi">5</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.measurement" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">measurement</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">measurement</span> <span class="o">=</span> <span class="s1">'humidity'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.ANNUAL" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">ANNUAL</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">ANNUAL</span> <span class="o">=</span> <span class="n">Schema</span><span class="p">(</span><span class="n">Column</span><span class="p">(</span><span class="s1">'year'</span><span class="p">,</span> <span class="s1">'integer'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Year'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'city'</span><span class="p">,</span> <span class="s1">'category'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'City'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'average'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Average humidity'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'%'</span><span class="p">))</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.schemas" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">schemas</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">schemas</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'humidity_annual'</span><span class="p">:</span> <span class="n">ANNUAL</span><span class="p">,</span> <span class="s1">'humidity_highest'</span><span class="p">:</span> <span class="n">ANNUAL</span><span class="p">,</span> <span class="s1">'humidity_lowest'</span><span class="p">:</span> <span class="n">ANNUAL</span><span class="p">}</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.flux" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">flux</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flux</span><span class="p">(</span><span class="n">bucket</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">season</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.parse" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">parse</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">parse</span><span class="p">(</span><span class="n">records</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FluxRecord</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.annual_humidity_query.AnnualHumidityQuery.derive" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">derive</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">derive</span><span class="p">(</span><span class="n">main</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">DailyHumidityVariationQuery</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">DailyHumidityVariationQuery</span><span class="p">(</span><span class="n">database</span><span class="p">:</span> <span class="n">InfluxDatabase</span><span class="p">,</span> <span class="n">year</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">month</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            QueryDefinition (weather_influx.queries.query_definition.QueryDefinition)" href="#weather_influx.queries.query_definition.QueryDefinition">QueryDefinition</a></code></p>
+
+
+
+        <p>Query 2: daily humidity variation (maximum - minimum) of each city in one month.</p>
+<p>Output <code>q2_humidity_daily_variation</code>: <code>day</code>, <code>city</code>, <code>minimum</code>,
+<code>maximum</code>, <code>variation</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>database</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            InfluxDatabase (weather_influx.influx.InfluxDatabase)" href="influx.html#weather_influx.influx.influx_database.InfluxDatabase">InfluxDatabase</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>where the query runs.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>year</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>year of the month to analyse.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>month</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>month to analyse (1-12).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            flux (weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.flux)" href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.flux">flux</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            parse (weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.parse)" href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.parse">parse</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            query_id (weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.query_id)" href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.query_id">query_id</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            measurement (weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.measurement)" href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.measurement">measurement</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            seasonal (weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.seasonal)" href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.seasonal">seasonal</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One month belongs to a single season: a restricted run would be the same or empty.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            schemas (weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.schemas)" href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.schemas">schemas</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            year (weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.year)" href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.year">year</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            month (weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.month)" href="#weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.month">month</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.query_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">query_id</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">query_id</span> <span class="o">=</span> <span class="mi">2</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.measurement" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">measurement</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">measurement</span> <span class="o">=</span> <span class="s1">'humidity'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.seasonal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">seasonal</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">seasonal</span> <span class="o">=</span> <span class="kc">False</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>One month belongs to a single season: a restricted run would be the same or empty.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.schemas" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">schemas</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">schemas</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'humidity_daily_variation'</span><span class="p">:</span> <span class="n">Schema</span><span class="p">(</span><span class="n">Column</span><span class="p">(</span><span class="s1">'day'</span><span class="p">,</span> <span class="s1">'date'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Day'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'city'</span><span class="p">,</span> <span class="s1">'category'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'City'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'minimum'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Minimum humidity'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'%'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'maximum'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Maximum humidity'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'%'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'variation'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Daily variation'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'%'</span><span class="p">))}</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.year" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">year</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">year</span> <span class="o">=</span> <span class="n">year</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.month" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">month</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">month</span> <span class="o">=</span> <span class="n">month</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.flux" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">flux</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flux</span><span class="p">(</span><span class="n">bucket</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">season</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.daily_humidity_variation_query.DailyHumidityVariationQuery.parse" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">parse</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">parse</span><span class="p">(</span><span class="n">records</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FluxRecord</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">MonthlyTemperatureQuery</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">MonthlyTemperatureQuery</span><span class="p">(</span><span class="n">database</span><span class="p">:</span> <span class="n">InfluxDatabase</span><span class="p">,</span> <span class="n">slope_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            QueryDefinition (weather_influx.queries.query_definition.QueryDefinition)" href="#weather_influx.queries.query_definition.QueryDefinition">QueryDefinition</a></code></p>
+
+
+
+        <p>Query 4: monthly average temperature of each city, its trend, and the most marked cities.</p>
+<p>Outputs:</p>
+<ul>
+<li><code>q4_temperature_monthly</code>: <code>year</code>, <code>month</code>, <code>city</code>, <code>average</code>;
+  from InfluxDB.</li>
+<li><code>q4_temperature_trends</code>: for each city and month, a line fitted
+  through the yearly averages. A slope above <code>slope_threshold</code> degrees
+  per year is <em>growing</em>, below its negative <em>declining</em>, otherwise
+  <em>stable</em>.</li>
+<li><code>q4_growing_cities</code>, <code>q4_declining_cities</code>: the cities ranked by how
+  many months have that trend, the most marked first.</li>
+</ul>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>database</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            InfluxDatabase (weather_influx.influx.InfluxDatabase)" href="influx.html#weather_influx.influx.influx_database.InfluxDatabase">InfluxDatabase</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>where the query runs.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>slope_threshold</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>degrees per year above which a trend is marked.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.1</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            flux (weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.flux)" href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.flux">flux</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            parse (weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.parse)" href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.parse">parse</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            derive (weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.derive)" href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.derive">derive</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            query_id (weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.query_id)" href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.query_id">query_id</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            measurement (weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.measurement)" href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.measurement">measurement</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            seasonal (weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.seasonal)" href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.seasonal">seasonal</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The analysis is by month, and a season is only a group of months: a</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            TRENDS (weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.TRENDS)" href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.TRENDS">TRENDS</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            schemas (weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.schemas)" href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.schemas">schemas</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            slope_threshold (weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.slope_threshold)" href="#weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.slope_threshold">slope_threshold</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.query_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">query_id</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">query_id</span> <span class="o">=</span> <span class="mi">4</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.measurement" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">measurement</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">measurement</span> <span class="o">=</span> <span class="s1">'temperature'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.seasonal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">seasonal</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">seasonal</span> <span class="o">=</span> <span class="kc">False</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The analysis is by month, and a season is only a group of months: a
+restricted run would repeat the rows of those months.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.TRENDS" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">TRENDS</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">TRENDS</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'growing'</span><span class="p">,</span> <span class="s1">'stable'</span><span class="p">,</span> <span class="s1">'declining'</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.schemas" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">schemas</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">schemas</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'temperature_monthly'</span><span class="p">:</span> <span class="n">Schema</span><span class="p">(</span><span class="n">Column</span><span class="p">(</span><span class="s1">'year'</span><span class="p">,</span> <span class="s1">'integer'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Year'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'month'</span><span class="p">,</span> <span class="s1">'integer'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Month'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'city'</span><span class="p">,</span> <span class="s1">'category'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'City'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'average'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Average temperature'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'°C'</span><span class="p">)),</span> <span class="s1">'temperature_trends'</span><span class="p">:</span> <span class="n">Schema</span><span class="p">(</span><span class="n">Column</span><span class="p">(</span><span class="s1">'city'</span><span class="p">,</span> <span class="s1">'category'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'City'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'month'</span><span class="p">,</span> <span class="s1">'integer'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Month'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'first_average'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'°C'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'last_average'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'°C'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'slope'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'°C/year'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'change'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'°C'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'trend'</span><span class="p">,</span> <span class="s1">'category'</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">TRENDS</span><span class="p">)),</span> <span class="s1">'growing_cities'</span><span class="p">:</span> <span class="n">Schema</span><span class="p">(</span><span class="n">Column</span><span class="p">(</span><span class="s1">'city'</span><span class="p">,</span> <span class="s1">'category'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'City'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'growing_months'</span><span class="p">,</span> <span class="s1">'integer'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Growing months'</span><span class="p">)),</span> <span class="s1">'declining_cities'</span><span class="p">:</span> <span class="n">Schema</span><span class="p">(</span><span class="n">Column</span><span class="p">(</span><span class="s1">'city'</span><span class="p">,</span> <span class="s1">'category'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'City'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'declining_months'</span><span class="p">,</span> <span class="s1">'integer'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Declining months'</span><span class="p">))}</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.slope_threshold" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">slope_threshold</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">slope_threshold</span> <span class="o">=</span> <span class="n">slope_threshold</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.flux" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">flux</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flux</span><span class="p">(</span><span class="n">bucket</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">season</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.parse" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">parse</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">parse</span><span class="p">(</span><span class="n">records</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FluxRecord</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.monthly_temperature_query.MonthlyTemperatureQuery.derive" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">derive</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">derive</span><span class="p">(</span><span class="n">main</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.queries.query_definition.QueryDefinition" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">QueryDefinition</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">QueryDefinition</span><span class="p">(</span><span class="n">database</span><span class="p">:</span> <span class="n">InfluxDatabase</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="abc.ABC">ABC</span></code></p>
+
+
+
+        <p>One analytic question on InfluxDB, with everything that defines it, able to run it.</p>
+<p>Not the Flux text, which it builds with <code>FluxQuery</code>: a subclass holds
+the whole query, that is the Flux, how its records become a table, the
+tables derived from it in pandas, and the name and schema of every
+output. The same object answers on all the data or on one season: the
+season is chosen at each :meth:<code>run</code>. <em>Pattern: Command</em>, an object that
+represents a complete request and runs it.</p>
+<p><em>Pattern: Template Method.</em> :meth:<code>run</code> fixes the sequence (build the
+Flux, execute it, parse the records, derive the other tables, add the
+season, name each table); subclasses supply :meth:<code>flux</code>, :meth:<code>parse</code>
+and, if they have derived tables, :meth:<code>derive</code>. None of them executes
+anything, so all can be tested without a database.</p>
+<p>Every output gets a <code>season</code> column: the season of the run (<code>Winter</code>),
+or empty for a run on all the data. A query whose rows are already split
+by season (Query 1) keeps its own column.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            query_id (weather_influx.queries.query_definition.QueryDefinition.query_id)" href="#weather_influx.queries.query_definition.QueryDefinition.query_id">query_id</a></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the number of the query; outputs are named <code>q&lt;id&gt;_&lt;key&gt;</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            measurement (weather_influx.queries.query_definition.QueryDefinition.measurement)" href="#weather_influx.queries.query_definition.QueryDefinition.measurement">measurement</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the InfluxDB measurement it reads.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            seasonal (weather_influx.queries.query_definition.QueryDefinition.seasonal)" href="#weather_influx.queries.query_definition.QueryDefinition.seasonal">seasonal</a></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>whether the query can be restricted to one season.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            schemas (weather_influx.queries.query_definition.QueryDefinition.schemas)" href="#weather_influx.queries.query_definition.QueryDefinition.schemas">schemas</a></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <a class="autorefs autorefs-internal" title="            Schema (tabular.Schema)" href="tabular.html#tabular.schema.Schema">Schema</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the schema of each output, by key; the first is the table
+returned by :meth:<code>parse</code>, the others those of :meth:<code>derive</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>database</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            InfluxDatabase (weather_influx.influx.InfluxDatabase)" href="influx.html#weather_influx.influx.influx_database.InfluxDatabase">InfluxDatabase</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>where the query runs.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            run (weather_influx.queries.query_definition.QueryDefinition.run)" href="#weather_influx.queries.query_definition.QueryDefinition.run">run</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Answer the query on all the data, or on <code>season</code> only.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            name_for (weather_influx.queries.query_definition.QueryDefinition.name_for)" href="#weather_influx.queries.query_definition.QueryDefinition.name_for">name_for</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Name of an output: <code>q&lt;id&gt;_&lt;key&gt;</code>, plus <code>_&lt;season&gt;</code> for a seasonal run.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            season_tag (weather_influx.queries.query_definition.QueryDefinition.season_tag)" href="#weather_influx.queries.query_definition.QueryDefinition.season_tag">season_tag</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The stored value of <code>season</code> (<code>"Winter"</code>), or <code>None</code> for all data.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            flux (weather_influx.queries.query_definition.QueryDefinition.flux)" href="#weather_influx.queries.query_definition.QueryDefinition.flux">flux</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The Flux text on <code>bucket</code> for <code>season</code> (<code>None</code>: all data).</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            parse (weather_influx.queries.query_definition.QueryDefinition.parse)" href="#weather_influx.queries.query_definition.QueryDefinition.parse">parse</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Turn the records returned by InfluxDB into the main table.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            derive (weather_influx.queries.query_definition.QueryDefinition.derive)" href="#weather_influx.queries.query_definition.QueryDefinition.derive">derive</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The tables computed in pandas from the main one, by key; none by default.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.SEASON" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">SEASON</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">SEASON</span> <span class="o">=</span> <span class="n">SEASON_COLUMN</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The <code>season</code> column added to every output.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.query_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">query_id</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">query_id</span><span class="p">:</span> <span class="nb">int</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.measurement" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">measurement</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">measurement</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.seasonal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">seasonal</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">seasonal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.schemas" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">schemas</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">schemas</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Schema</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.database" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">database</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">database</span> <span class="o">=</span> <span class="n">database</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.main_key" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">main_key</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">main_key</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The key of the table returned by :meth:<code>parse</code>.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.run" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">run</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">run</span><span class="p">(</span><span class="n">season</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Table</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Answer the query on all the data, or on <code>season</code> only.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if a season is given and the query is not seasonal.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.name_for" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">name_for</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">name_for</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">season</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Name of an output: <code>q&lt;id&gt;_&lt;key&gt;</code>, plus <code>_&lt;season&gt;</code> for a seasonal run.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.season_tag" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">season_tag</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">season_tag</span><span class="p">(</span><span class="n">season</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The stored value of <code>season</code> (<code>"Winter"</code>), or <code>None</code> for all data.</p>
+<p>Passed to <code>FluxQuery.season_filter</code>, which adds no step for <code>None</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.flux" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">flux</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flux</span><span class="p">(</span><span class="n">bucket</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">season</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The Flux text on <code>bucket</code> for <code>season</code> (<code>None</code>: all data).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.parse" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">parse</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">parse</span><span class="p">(</span><span class="n">records</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FluxRecord</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Turn the records returned by InfluxDB into the main table.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.query_definition.QueryDefinition.derive" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">derive</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">derive</span><span class="p">(</span><span class="n">main</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The tables computed in pandas from the main one, by key; none by default.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.queries.query_registry.QueryRegistry" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">QueryRegistry</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">QueryRegistry</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">ConfigSource</span><span class="p">,</span> <span class="n">database</span><span class="p">:</span> <span class="n">InfluxDatabase</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>The query definitions of the project, by id, as listed in the configuration.</p>
+<p>The configuration has a <code>queries</code> object; each key is a query id, each
+value names the class that defines it and, optionally, the arguments of
+its constructor::</p>
+<pre><code>{"queries": {
+    "2": {"class": "weather_influx.queries.DailyHumidityVariationQuery",
+          "params": {"year": 2012, "month": 11}}
+}}
+</code></pre>
+<p>Every definition is created once, when the registry is created, so a
+wrong class name or a wrong parameter is reported before anything runs.
+Adding a query means writing its class and adding one entry to the file.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>config</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            ConfigSource (configkit.ConfigSource)" href="configkit.html#configkit.config_source.ConfigSource">ConfigSource</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the configuration (usually <code>config/queries.json</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>database</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            InfluxDatabase (weather_influx.influx.InfluxDatabase)" href="influx.html#weather_influx.influx.influx_database.InfluxDatabase">InfluxDatabase</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>given to every definition, which runs its query there.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="KeyError">KeyError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if the configuration has no <code>queries</code> object.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>(<span title="ImportError">ImportError</span>, <span title="TypeError">TypeError</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if an entry names a class that does not
+exist or is not a <code>QueryDefinition</code>, or gives wrong parameters.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            get_definition (weather_influx.queries.query_registry.QueryRegistry.get_definition)" href="#weather_influx.queries.query_registry.QueryRegistry.get_definition">get_definition</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The definition of the query with <code>query_id</code>: an object that can run it.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            ids (weather_influx.queries.query_registry.QueryRegistry.ids)" href="#weather_influx.queries.query_registry.QueryRegistry.ids">ids</a></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="int">int</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The ids of the configured queries, sorted.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.query_registry.QueryRegistry.ids" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">ids</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The ids of the configured queries, sorted.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.query_registry.QueryRegistry.get_definition" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">get_definition</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">get_definition</span><span class="p">(</span><span class="n">query_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QueryDefinition</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The definition of the query with <code>query_id</code>: an object that can run it.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="KeyError">KeyError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if no query has that id.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">RainyDayPeakQuery</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">RainyDayPeakQuery</span><span class="p">(</span><span class="n">database</span><span class="p">:</span> <span class="n">InfluxDatabase</span><span class="p">,</span> <span class="n">year</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            QueryDefinition (weather_influx.queries.query_definition.QueryDefinition)" href="#weather_influx.queries.query_definition.QueryDefinition">QueryDefinition</a></code></p>
+
+
+
+        <p>Query 3: the day with the most rain observations, for each city.</p>
+<p>The <code>weather_description</code> measurement stores 1 for an hour with rain and
+0 otherwise, so the daily sum counts rainy hours.
+Days without rain are left out, so a city where it never rains in the
+period (Eilat in summer) has no row instead of a meaningless peak.</p>
+<p>Output <code>q3_rain_peak</code>: <code>city</code>, <code>day</code>, <code>month</code>, <code>rain</code>, <code>season</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>database</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            InfluxDatabase (weather_influx.influx.InfluxDatabase)" href="influx.html#weather_influx.influx.influx_database.InfluxDatabase">InfluxDatabase</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>where the query runs.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>year</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>year to analyse.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            flux (weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.flux)" href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.flux">flux</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            parse (weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.parse)" href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.parse">parse</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            query_id (weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.query_id)" href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.query_id">query_id</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            measurement (weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.measurement)" href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.measurement">measurement</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            schemas (weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.schemas)" href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.schemas">schemas</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            year (weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.year)" href="#weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.year">year</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.query_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">query_id</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">query_id</span> <span class="o">=</span> <span class="mi">3</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.measurement" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">measurement</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">measurement</span> <span class="o">=</span> <span class="s1">'weather_description'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.schemas" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">schemas</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">schemas</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'rain_peak'</span><span class="p">:</span> <span class="n">Schema</span><span class="p">(</span><span class="n">Column</span><span class="p">(</span><span class="s1">'city'</span><span class="p">,</span> <span class="s1">'category'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'City'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'day'</span><span class="p">,</span> <span class="s1">'date'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Day'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'month'</span><span class="p">,</span> <span class="s1">'integer'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Month'</span><span class="p">),</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'rain'</span><span class="p">,</span> <span class="s1">'integer'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Rainy hours'</span><span class="p">))}</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.year" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">year</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">year</span> <span class="o">=</span> <span class="n">year</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.flux" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">flux</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flux</span><span class="p">(</span><span class="n">bucket</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">season</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.rainy_day_peak_query.RainyDayPeakQuery.parse" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">parse</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">parse</span><span class="p">(</span><span class="n">records</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FluxRecord</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">SeasonalTemperatureQuery</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">SeasonalTemperatureQuery</span><span class="p">(</span><span class="n">database</span><span class="p">:</span> <span class="n">InfluxDatabase</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            QueryDefinition (weather_influx.queries.query_definition.QueryDefinition)" href="#weather_influx.queries.query_definition.QueryDefinition">QueryDefinition</a></code></p>
+
+
+
+        <p>Query 1: average temperature for each city and season.</p>
+<p>Output <code>q1_temperature_city_season</code>: <code>city</code>, <code>season</code>, <code>average</code>.</p>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            flux (weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.flux)" href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.flux">flux</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            parse (weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.parse)" href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.parse">parse</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            query_id (weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.query_id)" href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.query_id">query_id</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            measurement (weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.measurement)" href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.measurement">measurement</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            seasonal (weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.seasonal)" href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.seasonal">seasonal</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Already split by season: a restricted run would be a subset of it.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            schemas (weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.schemas)" href="#weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.schemas">schemas</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.query_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">query_id</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">query_id</span> <span class="o">=</span> <span class="mi">1</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.measurement" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">measurement</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">measurement</span> <span class="o">=</span> <span class="s1">'temperature'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.seasonal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">seasonal</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">seasonal</span> <span class="o">=</span> <span class="kc">False</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Already split by season: a restricted run would be a subset of it.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.schemas" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">schemas</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">schemas</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'temperature_city_season'</span><span class="p">:</span> <span class="n">Schema</span><span class="p">(</span><span class="n">Column</span><span class="p">(</span><span class="s1">'city'</span><span class="p">,</span> <span class="s1">'category'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'City'</span><span class="p">),</span> <span class="n">QueryDefinition</span><span class="o">.</span><span class="n">SEASON</span><span class="p">,</span> <span class="n">Column</span><span class="p">(</span><span class="s1">'average'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Average temperature'</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s1">'°C'</span><span class="p">))}</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.flux" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">flux</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flux</span><span class="p">(</span><span class="n">bucket</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">season</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.queries.seasonal_temperature_query.SeasonalTemperatureQuery.parse" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">parse</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">parse</span><span class="p">(</span><span class="n">records</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FluxRecord</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "toc.integrate", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/docmaker.js"></script>
+      
+    
+  </body>
+</html>

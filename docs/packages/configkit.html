@@ -1,0 +1,2128 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="clustering.html">
+      
+      
+        <link rel="next" href="influx.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>configkit - weather-influxdb</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/docmaker.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#configkit_1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="weather-influxdb" class="md-header__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            weather-influxdb
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              configkit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../doc/1_introduction/overview.html" class="md-tabs__link">
+          
+  
+  
+  Read the project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../xray/index.html" class="md-tabs__link">
+          
+  
+  
+  Explore the code
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="weather-influxdb" class="md-nav__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    weather-influxdb
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read the project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Read the project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/1_introduction/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/2_data/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/3_results/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the code
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explore the code
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xray/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Packages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="app.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="chartkit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chartkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="clustering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    configkit
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="configkit.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    configkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;configkit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" configkit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configkit.class_loader.ClassLoader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ClassLoader
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" ClassLoader">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configkit.class_loader.ClassLoader.base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;base
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configkit.class_loader.ClassLoader.load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;load
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configkit.config_source.ConfigSource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ConfigSource
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" ConfigSource">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configkit.config_source.ConfigSource.get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;get
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configkit.config_source.ConfigSource.require" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;require
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configkit.env_config.EnvConfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;EnvConfig
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" EnvConfig">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configkit.env_config.EnvConfig.dotenv_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;dotenv_path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configkit.env_config.EnvConfig.file_values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;file_values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configkit.env_config.EnvConfig.get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;get
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configkit.env_config.EnvConfig.__str__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__str__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configkit.json_config.JsonConfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;JsonConfig
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" JsonConfig">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configkit.json_config.JsonConfig.path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configkit.json_config.JsonConfig.values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configkit.json_config.JsonConfig.get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;get
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configkit.json_config.JsonConfig.__str__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__str__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="influx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    influx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingestion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ingestion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="queries.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tabular.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tabular
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="visualization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="configkit_1">configkit</h1>
+<div class="docmaker-picture">
+<svg width="573pt" height="251pt"
+ viewBox="0.00 0.00 573.00 251.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 233)">
+<title>classes_configkit</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-233 554.88,-233 554.88,18 -18,18"/>
+<!-- configkit.class_loader.ClassLoader -->
+<g id="node1" class="node">
+<title>configkit.class_loader.ClassLoader</title>
+<g id="a_node1"><a xlink:href="#configkit.class_loader.ClassLoader" xlink:title="configkit.class_loader.ClassLoader" target="_top">
+<path fill="#f6fafd" stroke="none" d="M12,-7.5C12,-7.5 151.25,-7.5 151.25,-7.5 157.25,-7.5 163.25,-13.5 163.25,-19.5 163.25,-19.5 163.25,-78.5 163.25,-78.5 163.25,-84.5 157.25,-90.5 151.25,-90.5 151.25,-90.5 12,-90.5 12,-90.5 6,-90.5 0,-84.5 0,-78.5 0,-78.5 0,-19.5 0,-19.5 0,-13.5 6,-7.5 12,-7.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-62.5 0,-62.5 163.25,-62.5 163.25,-62.5 0,-62.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-35.5 0,-35.5 163.25,-35.5 163.25,-35.5 0,-35.5"/>
+<path fill="none" stroke="#9fc2ed" d="M12,-7.5C12,-7.5 151.25,-7.5 151.25,-7.5 157.25,-7.5 163.25,-13.5 163.25,-19.5 163.25,-19.5 163.25,-78.5 163.25,-78.5 163.25,-84.5 157.25,-90.5 151.25,-90.5 151.25,-90.5 12,-90.5 12,-90.5 6,-90.5 0,-84.5 0,-78.5 0,-78.5 0,-19.5 0,-19.5 0,-13.5 6,-7.5 12,-7.5"/>
+<polygon fill="#dfebf9" stroke="none" points="1,-62.5 1,-89.5 162.25,-89.5 162.25,-62.5 1,-62.5"/>
+<text xml:space="preserve" text-anchor="start" x="51.62" y="-74.05" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">ClassLoader</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-44.5" font-family="Segoe UI" font-size="11.00" fill="#374151">base : type[T]</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-17.5" font-family="Segoe UI" font-size="11.00" fill="#374151">load(dotted_name: str): type[T]</text>
+</a>
+</g>
+</g>
+<!-- configkit.config_source.ConfigSource -->
+<g id="node2" class="node">
+<title>configkit.config_source.ConfigSource</title>
+<g id="a_node2"><a xlink:href="#configkit.config_source.ConfigSource" xlink:title="configkit.config_source.ConfigSource" target="_top">
+<path fill="#f6fafd" stroke="none" d="M299.12,-152C299.12,-152 430.12,-152 430.12,-152 436.12,-152 442.12,-158 442.12,-164 442.12,-164 442.12,-203 442.12,-203 442.12,-209 436.12,-215 430.12,-215 430.12,-215 299.12,-215 299.12,-215 293.12,-215 287.12,-209 287.12,-203 287.12,-203 287.12,-164 287.12,-164 287.12,-158 293.12,-152 299.12,-152"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="287.12,-187 287.12,-187 442.12,-187 442.12,-187 287.12,-187"/>
+<path fill="none" stroke="#9fc2ed" d="M299.12,-152C299.12,-152 430.12,-152 430.12,-152 436.12,-152 442.12,-158 442.12,-164 442.12,-164 442.12,-203 442.12,-203 442.12,-209 436.12,-215 430.12,-215 430.12,-215 299.12,-215 299.12,-215 293.12,-215 287.12,-209 287.12,-203 287.12,-203 287.12,-164 287.12,-164 287.12,-158 293.12,-152 299.12,-152"/>
+<polygon fill="#dfebf9" stroke="none" points="288.12,-187 288.12,-214 441.12,-214 441.12,-187 288.12,-187"/>
+<text xml:space="preserve" text-anchor="start" x="329.75" y="-198.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">ConfigSource</text>
+<text xml:space="preserve" text-anchor="start" x="294.12" y="-171.55" font-family="Segoe UI" font-style="italic" font-size="11.00" fill="#374151">get</text>
+<text xml:space="preserve" text-anchor="start" x="309.12" y="-171.55" font-family="Segoe UI" font-size="11.00" fill="#374151">(key: str, default: Any): Any</text>
+<text xml:space="preserve" text-anchor="start" x="294.12" y="-160.55" font-family="Segoe UI" font-size="11.00" fill="#374151">require(key: str): Any</text>
+</a>
+</g>
+</g>
+<!-- configkit.env_config.EnvConfig -->
+<g id="node3" class="node">
+<title>configkit.env_config.EnvConfig</title>
+<g id="a_node3"><a xlink:href="#configkit.env_config.EnvConfig" xlink:title="configkit.env_config.EnvConfig" target="_top">
+<path fill="#f6fafd" stroke="none" d="M203.88,0C203.88,0 339.38,0 339.38,0 345.38,0 351.38,-6 351.38,-12 351.38,-12 351.38,-86 351.38,-86 351.38,-92 345.38,-98 339.38,-98 339.38,-98 203.88,-98 203.88,-98 197.88,-98 191.88,-92 191.88,-86 191.88,-86 191.88,-12 191.88,-12 191.88,-6 197.88,0 203.88,0"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="191.88,-70 191.88,-70 351.38,-70 351.38,-70 191.88,-70"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="191.88,-28 191.88,-28 351.38,-28 351.38,-28 191.88,-28"/>
+<path fill="none" stroke="#9fc2ed" d="M203.88,0C203.88,0 339.38,0 339.38,0 345.38,0 351.38,-6 351.38,-12 351.38,-12 351.38,-86 351.38,-86 351.38,-92 345.38,-98 339.38,-98 339.38,-98 203.88,-98 203.88,-98 197.88,-98 191.88,-92 191.88,-86 191.88,-86 191.88,-12 191.88,-12 191.88,-6 197.88,0 203.88,0"/>
+<polygon fill="#dfebf9" stroke="none" points="192.88,-70 192.88,-97 350.38,-97 350.38,-70 192.88,-70"/>
+<text xml:space="preserve" text-anchor="start" x="245" y="-81.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">EnvConfig</text>
+<text xml:space="preserve" text-anchor="start" x="198.88" y="-52" font-family="Segoe UI" font-size="11.00" fill="#374151">dotenv_path : NoneType, Path</text>
+<text xml:space="preserve" text-anchor="start" x="198.88" y="-37" font-family="Segoe UI" font-size="11.00" fill="#374151">file_values : dict</text>
+<text xml:space="preserve" text-anchor="start" x="198.88" y="-10" font-family="Segoe UI" font-size="11.00" fill="#374151">get(key: str, default: Any): Any</text>
+</a>
+</g>
+</g>
+<!-- configkit.env_config.EnvConfig&#45;&gt;configkit.config_source.ConfigSource -->
+<g id="edge1" class="edge">
+<title>configkit.env_config.EnvConfig&#45;&gt;configkit.config_source.ConfigSource</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M319.25,-97.94C319.25,-97.94 319.25,-137.96 319.25,-137.96"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="315.05,-137.96 319.25,-149.96 323.45,-137.96 315.05,-137.96"/>
+</g>
+<!-- configkit.json_config.JsonConfig -->
+<g id="node4" class="node">
+<title>configkit.json_config.JsonConfig</title>
+<g id="a_node4"><a xlink:href="#configkit.json_config.JsonConfig" xlink:title="configkit.json_config.JsonConfig" target="_top">
+<path fill="#f6fafd" stroke="none" d="M392.38,0C392.38,0 524.88,0 524.88,0 530.88,0 536.88,-6 536.88,-12 536.88,-12 536.88,-86 536.88,-86 536.88,-92 530.88,-98 524.88,-98 524.88,-98 392.38,-98 392.38,-98 386.38,-98 380.38,-92 380.38,-86 380.38,-86 380.38,-12 380.38,-12 380.38,-6 386.38,0 392.38,0"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="380.38,-70 380.38,-70 536.88,-70 536.88,-70 380.38,-70"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="380.38,-28 380.38,-28 536.88,-28 536.88,-28 380.38,-28"/>
+<path fill="none" stroke="#9fc2ed" d="M392.38,0C392.38,0 524.88,0 524.88,0 530.88,0 536.88,-6 536.88,-12 536.88,-12 536.88,-86 536.88,-86 536.88,-92 530.88,-98 524.88,-98 524.88,-98 392.38,-98 392.38,-98 386.38,-98 380.38,-92 380.38,-86 380.38,-86 380.38,-12 380.38,-12 380.38,-6 386.38,0 392.38,0"/>
+<polygon fill="#dfebf9" stroke="none" points="381.38,-70 381.38,-97 535.88,-97 535.88,-70 381.38,-70"/>
+<text xml:space="preserve" text-anchor="start" x="429.75" y="-81.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">JsonConfig</text>
+<text xml:space="preserve" text-anchor="start" x="387.38" y="-52" font-family="Segoe UI" font-size="11.00" fill="#374151">path : Path</text>
+<text xml:space="preserve" text-anchor="start" x="387.38" y="-37" font-family="Segoe UI" font-size="11.00" fill="#374151">values : dict[str, Any]</text>
+<text xml:space="preserve" text-anchor="start" x="387.38" y="-10" font-family="Segoe UI" font-size="11.00" fill="#374151">get(key: str, default: Any): Any</text>
+</a>
+</g>
+</g>
+<!-- configkit.json_config.JsonConfig&#45;&gt;configkit.config_source.ConfigSource -->
+<g id="edge2" class="edge">
+<title>configkit.json_config.JsonConfig&#45;&gt;configkit.config_source.ConfigSource</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M411.25,-97.94C411.25,-97.94 411.25,-137.96 411.25,-137.96"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="407.05,-137.96 411.25,-149.96 415.45,-137.96 407.05,-137.96"/>
+</g>
+</g>
+</svg>
+</div>
+
+<h2 id="api">API</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="configkit"></a>
+    <div class="doc doc-contents first">
+
+        <p>Reading configuration: values by key from a JSON file or the environment,
+and classes named in a configuration file.</p>
+<p>A small, reusable package with no dependency on any project. Code that needs
+configuration depends on :class:<code>ConfigSource</code>; only the place that wires the
+objects together chooses the concrete source.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="configkit.class_loader.ClassLoader" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">ClassLoader</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">ClassLoader</span><span class="p">(</span><span class="n">base</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">T</span><span class="p">])</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing.Generic">Generic</span>[<span title="configkit.class_loader.T">T</span>]</code></p>
+
+
+
+        <p>Finds the class named in a configuration file, checking its type.</p>
+<p>Configuration files name classes by their dotted path, such as
+<code>"chartkit.BarChart"</code>; the loader imports the module and checks that the
+class is a subclass of the expected base, so a wrong name is reported
+when the configuration is read, not when the class is first used.</p>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><span class="n">loader</span> <span class="o">=</span> <span class="n">ClassLoader</span><span class="p">(</span><span class="n">Chart</span><span class="p">)</span>
+<span class="n">chart_class</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"chartkit.BarChart"</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">chart_class</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">"city"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"average"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>base</code>
+            </td>
+            <td>
+                  <code><span title="type">type</span>[<span title="configkit.class_loader.T">T</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the class every loaded class must derive from.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            load (configkit.class_loader.ClassLoader.load)" href="#configkit.class_loader.ClassLoader.load">load</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The class called <code>dotted_name</code> (<code>"package.module.Class"</code>).</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            base (configkit.class_loader.ClassLoader.base)" href="#configkit.class_loader.ClassLoader.base">base</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="configkit.class_loader.ClassLoader.base" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">base</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">base</span> <span class="o">=</span> <span class="n">base</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="configkit.class_loader.ClassLoader.load" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">load</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">load</span><span class="p">(</span><span class="n">dotted_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">T</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The class called <code>dotted_name</code> (<code>"package.module.Class"</code>).</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ImportError">ImportError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if the module or the class does not exist.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="TypeError">TypeError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if the class does not derive from the base.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="configkit.config_source.ConfigSource" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">ConfigSource</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="abc.ABC">ABC</span></code></p>
+
+
+
+        <p>Configuration values, read by key.</p>
+<p>Subclasses decide where the values come from (a JSON file, the
+environment, ...); the code that uses them only sees this interface.</p>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            get (configkit.config_source.ConfigSource.get)" href="#configkit.config_source.ConfigSource.get">get</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The value of <code>key</code>, or <code>default</code> if it is not set.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            require (configkit.config_source.ConfigSource.require)" href="#configkit.config_source.ConfigSource.require">require</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The value of <code>key</code>.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="configkit.config_source.ConfigSource.get" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">get</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">get</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The value of <code>key</code>, or <code>default</code> if it is not set.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="configkit.config_source.ConfigSource.require" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">require</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">require</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The value of <code>key</code>.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="KeyError">KeyError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if <code>key</code> is not set, naming the key and the source.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="configkit.env_config.EnvConfig" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">EnvConfig</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">EnvConfig</span><span class="p">(</span><span class="n">dotenv_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            ConfigSource (configkit.config_source.ConfigSource)" href="#configkit.config_source.ConfigSource">ConfigSource</a></code></p>
+
+
+
+        <p>Configuration values from environment variables, for secrets.</p>
+<p>An optional <code>.env</code> file fills in the variables that are not already set
+in the environment; it never overrides them. Values are strings.</p>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><span class="n">secrets</span> <span class="o">=</span> <span class="n">EnvConfig</span><span class="p">(</span><span class="s2">".env"</span><span class="p">)</span>
+<span class="n">secrets</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="s2">"INFLUX_TOKEN"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>dotenv_path</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="os.PathLike">PathLike</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>a <code>.env</code> file with <code>NAME=value</code> lines; ignored if it
+does not exist.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            get (configkit.env_config.EnvConfig.get)" href="#configkit.env_config.EnvConfig.get">get</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            __str__ (configkit.env_config.EnvConfig.__str__)" href="#configkit.env_config.EnvConfig.__str__">__str__</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            dotenv_path (configkit.env_config.EnvConfig.dotenv_path)" href="#configkit.env_config.EnvConfig.dotenv_path">dotenv_path</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            file_values (configkit.env_config.EnvConfig.file_values)" href="#configkit.env_config.EnvConfig.file_values">file_values</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="configkit.env_config.EnvConfig.dotenv_path" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">dotenv_path</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">dotenv_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">dotenv_path</span><span class="p">)</span> <span class="k">if</span> <span class="n">dotenv_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="configkit.env_config.EnvConfig.file_values" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">file_values</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">file_values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_dotenv</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="configkit.env_config.EnvConfig.get" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">get</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">get</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="configkit.env_config.EnvConfig.__str__" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">__str__</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">__str__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="configkit.json_config.JsonConfig" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">JsonConfig</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">JsonConfig</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            ConfigSource (configkit.config_source.ConfigSource)" href="#configkit.config_source.ConfigSource">ConfigSource</a></code></p>
+
+
+
+        <p>Configuration values from a JSON file whose top level is an object.</p>
+<p>The file is read when the object is created, so a missing or malformed
+file is reported at once.</p>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><span class="n">settings</span> <span class="o">=</span> <span class="n">JsonConfig</span><span class="p">(</span><span class="s2">"config/influx.json"</span><span class="p">)</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="s2">"bucket"</span><span class="p">)</span>          <span class="c1"># "homework"</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"timeout_ms"</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">)</span>
+</code></pre></div>
+</details>
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>path</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="os.PathLike">PathLike</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the JSON file.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="FileNotFoundError">FileNotFoundError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if the file does not exist.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if the top level of the file is not an object.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            get (configkit.json_config.JsonConfig.get)" href="#configkit.json_config.JsonConfig.get">get</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            __str__ (configkit.json_config.JsonConfig.__str__)" href="#configkit.json_config.JsonConfig.__str__">__str__</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            path (configkit.json_config.JsonConfig.path)" href="#configkit.json_config.JsonConfig.path">path</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            values (configkit.json_config.JsonConfig.values)" href="#configkit.json_config.JsonConfig.values">values</a></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="configkit.json_config.JsonConfig.path" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">path</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="configkit.json_config.JsonConfig.values" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">values</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="configkit.json_config.JsonConfig.get" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">get</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">get</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="configkit.json_config.JsonConfig.__str__" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">__str__</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">__str__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "toc.integrate", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/docmaker.js"></script>
+      
+    
+  </body>
+</html>

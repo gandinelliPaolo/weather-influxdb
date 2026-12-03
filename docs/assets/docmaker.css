@@ -1,0 +1,244 @@
+/* docMaker theme: one style for every page and every project.
+   Components: page_format, hero, card_grid, card, card_list, badges, figure,
+   callout, diagram_frame, content_tabs, result_card. */
+
+/* ---------- page_format: applied to every page ---------- */
+:root {
+  --dm-text: #1f2937;
+  --dm-muted: #4b5563;
+  --dm-line: #d1d5db;
+  --dm-soft: #f3f4f6;
+  --dm-accent: #2a78d6;
+  --dm-accent-soft: #eef4fc;
+  --dm-radius: 12px;
+  --md-primary-fg-color: #1f2937;
+  --md-primary-fg-color--light: #374151;
+  --md-primary-fg-color--dark: #111827;
+  --md-accent-fg-color: var(--dm-accent);
+  --md-typeset-a-color: var(--dm-accent);
+}
+
+.md-header, .md-tabs { background: #ffffff; color: var(--dm-text); box-shadow: none; }
+/* the blue line under the tabs is a background, so that the active tab can open it */
+.md-tabs { border-bottom: none; background: linear-gradient(var(--dm-accent), var(--dm-accent)) bottom / 100% 2px no-repeat, #ffffff; }
+/* the site title stays: no switch to the page title on scroll */
+.md-header__title--active .md-header__topic:first-child { opacity: 1; transform: none; z-index: 0; pointer-events: auto; }
+.md-header__topic + .md-header__topic { display: none; }
+
+/* tabs in folder style, like content_tabs: the active one light blue, framed in blue and open on the line below */
+.md-tabs__list { padding: .5rem 0 0; display: flex; align-items: flex-end; }
+.md-tabs__item { height: auto; padding: 0 .2rem 0 0; }
+.md-tabs__link { display: block; margin: 0; padding: .3rem 1.2rem .35rem; line-height: 1.3; border: 2px solid transparent; border-bottom: none;
+  border-radius: 10px 10px 0 0; font-size: .78rem; font-weight: 600; color: var(--dm-muted); opacity: 1; box-shadow: none;
+  transition: background .15s; }
+.md-tabs__link:hover { background: linear-gradient(var(--dm-soft), var(--dm-soft)) top / 100% calc(100% - 2px) no-repeat; color: #111827; }
+.md-tabs__item--active .md-tabs__link, .md-tabs__item--active .md-tabs__link:hover { background: #dbe7fb; color: var(--dm-accent);
+  font-weight: 700; border-color: var(--dm-accent); }
+
+/* headings and text: a clear scale, each heading close to its content and far from what precedes it */
+.md-typeset { color: var(--dm-text); }
+.md-typeset h1 { font-size: 2.1rem; font-weight: 800; color: #111827; letter-spacing: -.02em; margin: 0 0 .8rem; }
+.md-typeset h2 { font-size: 1.35rem; font-weight: 700; color: #111827; letter-spacing: -.01em;
+  margin: 2.6rem 0 .5rem; padding-left: .7rem; border-left: 4px solid var(--dm-accent); line-height: 1.3; }
+.md-typeset h3 { font-size: 1.02rem; font-weight: 700; color: #374151; margin: 1.8rem 0 .35rem; }
+.md-typeset h4 { font-size: .85rem; font-weight: 700; color: var(--dm-muted); text-transform: uppercase;
+  letter-spacing: .06em; margin: 1.4rem 0 .3rem; }
+.md-typeset h1 + p, .md-typeset h2 + p, .md-typeset h3 + p, .md-typeset h4 + p { margin-top: 0; }
+.md-typeset p, .md-typeset li { line-height: 1.6; }
+.md-typeset p { margin: 0 0 .8em; }
+
+/* side menu: the current page marked in the accent colour */
+.md-nav__link--active { color: var(--dm-accent); font-weight: 600; }
+
+/* tables */
+.md-typeset table:not([class]) { border: 2px solid var(--dm-line); border-radius: var(--dm-radius); overflow: hidden; font-size: .72rem; }
+.md-typeset table:not([class]) th { background: var(--dm-soft); }
+
+/* buttons */
+.md-typeset .md-button { border-radius: 999px; padding: .55em 1.5em; margin: .4rem .4rem 0 0; border-width: 2px; }
+.md-typeset .md-button--primary { background: var(--dm-accent); border-color: var(--dm-accent); color: #ffffff; }
+
+/* ---------- hero ---------- */
+.dm-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; margin: 1.5rem 0 3rem; }
+.md-typeset .dm-hero h1 { font-size: 2.6rem; margin: .2rem 0 1rem; }
+.dm-hero p { font-size: .95rem; color: var(--dm-muted); }
+.md-typeset .dm-kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; color: var(--dm-accent); font-weight: 600; margin: 0; }
+.dm-hero-picture img { border-radius: 14px; box-shadow: 0 10px 30px rgba(17, 24, 39, .12); }
+
+/* ---------- card_grid and card ---------- */
+.dm-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+.dm-card { border: 2px solid var(--dm-line); border-radius: var(--dm-radius); padding: 1rem 1.1rem; background: #ffffff;
+  transition: box-shadow .2s, transform .2s, border-color .2s; }
+.dm-card:hover { transform: translateY(-2px); border-color: #9ca3af; box-shadow: 0 8px 24px rgba(17, 24, 39, .10); }
+.md-typeset .dm-card p { margin: .4em 0; font-size: .75rem; color: var(--dm-muted); }
+.md-typeset .dm-card p:first-child { font-size: .85rem; font-weight: 700; color: #111827; }
+.md-typeset .dm-card .twemoji { color: var(--dm-accent); width: 1.6em; height: 1.6em; vertical-align: middle; margin-right: .3em; }
+.md-typeset .dm-card .twemoji svg { width: 1.6em; height: 1.6em; }
+
+/* ---------- badges: inline code inside a badges block ---------- */
+.md-typeset .dm-badges code { display: inline-block; padding: .3em .9em; margin: 0 .4em .5em 0; border-radius: 999px;
+  background: var(--dm-accent-soft); color: #1d5fae; font-family: var(--md-text-font-family); font-size: .75rem; font-weight: 600; }
+
+/* ---------- figure ---------- */
+.md-typeset figure.dm-figure { margin: 1.5rem auto; }
+.md-typeset figure.dm-figure img { border-radius: var(--dm-radius); border: 2px solid var(--dm-line); }
+.md-typeset figure.dm-figure figcaption { font-size: .72rem; color: var(--dm-muted); font-style: normal; max-width: 40rem; }
+
+/* ---------- callout: Material admonitions restyled ---------- */
+.md-typeset .admonition, .md-typeset details { border-radius: var(--dm-radius); border-width: 2px; box-shadow: none; font-size: .78rem; }
+
+/* ---------- diagram_frame: the graph and the class diagrams ---------- */
+.docmaker-picture { border: 2px solid var(--dm-line); border-radius: var(--dm-radius); padding: 1rem; background: #ffffff;
+  overflow-x: auto; margin: 1rem 0 2rem; }
+.docmaker-picture svg { max-width: 100%; height: auto; }
+
+@media screen and (max-width: 60em) { .dm-hero { grid-template-columns: 1fr; } }
+
+/* side index on wide screens: a light blue panel with a full blue bar on the left */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-sidebar__inner { background: var(--dm-accent-soft); border-left: 5px solid var(--dm-accent);
+    border-radius: var(--dm-radius); margin-top: -.2rem; padding: .6rem .4rem 1rem .6rem; }
+  .md-sidebar--primary .md-nav__title { background: transparent; box-shadow: none; }
+  .md-sidebar--primary .md-nav__link, .md-sidebar--primary .md-nav__link .md-nav__icon { color: var(--dm-text); }
+  .md-sidebar--primary .md-nav__link:hover { color: var(--dm-accent); }
+  .md-sidebar--primary .md-nav--secondary { border-left: 2px solid #bcd3f2; margin-left: .2rem; }
+  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    background: transparent; box-shadow: none; color: var(--dm-accent); font-weight: 700; }
+  .md-sidebar--primary .md-nav__link--active { color: var(--dm-accent); background: #d6e6fa; border-radius: 6px;
+    padding: .15rem .4rem; margin-left: -.4rem; }
+}
+
+/* pictures and diagrams: a black border */
+.md-typeset figure.dm-figure img, .docmaker-picture { border: 2px solid #111827; }
+
+/* ---------- narrower windows: tabs stay, no hamburger, the index above the title ---------- */
+@media screen and (max-width: 76.234375em) {
+  .md-tabs { display: block; }
+  .md-header__button[for="__drawer"] { display: none; }
+}
+.md-typeset details.dm-index-compact { display: none; }
+@media screen and (max-width: 76.234375em) {
+  .md-typeset details.dm-index-compact { display: block; background: var(--dm-accent-soft); border: none;
+    border-left: 5px solid var(--dm-accent); border-radius: var(--dm-radius); color: var(--dm-text);
+    margin: 0 0 1rem; padding: .2rem 1rem .6rem; box-shadow: none; font-size: .75rem; }
+  .md-typeset details.dm-index-compact > summary { background: transparent; color: var(--dm-accent); font-weight: 700; padding: .5rem 1.8rem .3rem 0; }
+  .md-typeset details.dm-index-compact > summary::before { display: none; }
+  .md-typeset details.dm-index-compact > summary::after { background-color: var(--dm-accent); }
+  .md-typeset details.dm-index-compact ul { list-style: none; margin: .2rem 0 0; padding: 0; }
+  .md-typeset details.dm-index-compact li { margin: .15rem 0; }
+  .md-typeset details.dm-index-compact a { color: var(--dm-text); }
+  .md-typeset details.dm-index-compact a:hover { color: var(--dm-accent); }
+  .md-typeset details.dm-index-compact a.dm-current { color: var(--dm-accent); background: #d6e6fa; border-radius: 6px;
+    padding: .1rem .4rem; margin-left: -.4rem; font-weight: 700; }
+  .md-typeset details.dm-index-compact ul ul { padding-left: .8rem; border-left: 2px solid #bcd3f2; margin: .15rem 0 .15rem .2rem; }
+  .md-typeset details.dm-index-compact details.dm-index-section { background: none; border: none; box-shadow: none; margin: 0; padding: 0; font-size: inherit; }
+  .md-typeset details.dm-index-compact details.dm-index-section > summary { background: none; padding: 0 0 0 1rem; color: var(--dm-text); font-weight: 600; cursor: pointer; }
+  .md-typeset details.dm-index-compact details.dm-index-section > summary::before { display: none; }
+  .md-typeset details.dm-index-compact details.dm-index-section > summary::after { left: 0; right: auto; top: .15rem; width: .8rem; height: .8rem; background-color: var(--dm-accent); }
+}
+
+/* side index: entries with sections under them open and close with an arrow on the right */
+.md-sidebar--primary li.dm-collapsed > nav.md-nav { display: none !important; }
+.md-sidebar--primary li.md-nav__item:has(> .dm-toggle) { position: relative; }
+.md-sidebar--primary li.md-nav__item:has(> .dm-toggle) > a.md-nav__link { padding-right: 1.4rem; }
+.md-sidebar--primary .dm-toggle { position: absolute; right: 0; top: .05rem; width: 1.2rem; height: 1.2rem; padding: 0;
+  border: none; background: none; cursor: pointer; color: var(--dm-text); }
+.md-sidebar--primary .dm-toggle::before { content: "\203A"; display: inline-block; font-size: 1rem; line-height: 1; transform: rotate(90deg); transition: transform .15s; }
+.md-sidebar--primary li.dm-collapsed > .dm-toggle::before { transform: none; }
+
+/* API headings written by mkdocstrings keep their case */
+.md-typeset h4.doc-heading, .md-typeset h5.doc-heading { text-transform: none; letter-spacing: 0; color: #111827; }
+
+/* a hero without picture takes the whole width */
+.dm-hero:not(:has(.dm-hero-picture)) { grid-template-columns: 1fr; }
+
+/* ---------- API: what mkdocstrings writes ---------- */
+/* headings: plain text, not code on grey */
+.md-typeset .doc-heading code { background: none; padding: 0; font-size: inherit; color: inherit; }
+.md-typeset h3.doc-heading { font-size: 1.15rem; margin-top: 2.2rem; padding-bottom: .3rem; border-bottom: 2px solid #e5e7eb; }
+.md-typeset h4.doc-heading { font-size: .95rem; margin-top: 1.4rem; }
+.md-typeset h5.doc-heading { font-size: .82rem; margin-top: 1rem; font-family: var(--md-code-font-family); }
+/* each class: a card with a blue bar */
+.md-typeset .doc-class { border: 2px solid var(--dm-line); border-left: 5px solid var(--dm-accent); border-radius: var(--dm-radius);
+  padding: .2rem 1.1rem .8rem; margin: 1.2rem 0 1.6rem; background: #ffffff; }
+.md-typeset .doc-class > .doc-heading { border-bottom: none; margin-top: .8rem; }
+/* signatures: a light block instead of a long heading */
+.md-typeset .doc-signature, .md-typeset .doc-signature code { background: var(--dm-soft); border-radius: 8px; font-size: .72rem; }
+/* the kind of each object (module, class, method, attribute) as a small badge */
+.md-typeset .doc-symbol { border-radius: 6px; font-size: .62rem; padding: .05rem .35rem; vertical-align: middle; }
+/* parameter and member tables in the theme's table style */
+.md-typeset .doc-contents table { font-size: .72rem; }
+/* the description that opens a class card */
+.md-typeset .doc-class > p { margin: .3rem 0 .7rem; font-size: .85rem; color: var(--dm-text); }
+/* a closed class card shows only its name and description */
+.md-typeset .doc-class.dm-class-collapsed > .doc-signature,
+.md-typeset .doc-class.dm-class-collapsed > .doc-contents { display: none; }
+.md-typeset .doc-class > .doc-heading { position: relative; padding-right: 2rem; }
+.md-typeset .dm-class-toggle { position: absolute; right: 0; top: .1rem; width: 1.6rem; height: 1.6rem; border: none;
+  background: none; cursor: pointer; color: var(--dm-accent); }
+.md-typeset .dm-class-toggle::before { content: "\203A"; display: inline-block; font-size: 1.3rem; line-height: 1;
+  transform: rotate(90deg); transition: transform .15s; }
+.md-typeset .doc-class.dm-class-collapsed .dm-class-toggle::before { transform: none; }
+/* signatures in the table of the methods */
+.md-typeset .doc-class .doc-contents td code { white-space: normal; word-break: break-word; font-size: .7rem; }
+/* the details of a method under its summary, in the table of the methods */
+.md-typeset .doc-class td .dm-method-detail { font-size: .68rem; color: var(--dm-muted); margin: .3rem 0 0; }
+.md-typeset .doc-class td .dm-method-detail strong { color: var(--dm-text); }
+
+/* package names in the colour of their package (dependency table) */
+.md-typeset .dm-package-name { font-weight: 700; }
+
+/* ---------- zoom_viewer: every diagram and figure opens full screen ---------- */
+.dm-expandable { position: relative; }
+.dm-expand { position: absolute; top: .5rem; right: .5rem; z-index: 2; width: 2rem; height: 2rem; border-radius: 8px;
+  border: 2px solid var(--dm-line); background: #ffffff; color: var(--dm-text); font-size: 1rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(17, 24, 39, .08); }
+.dm-expand:hover { border-color: var(--dm-accent); color: var(--dm-accent); }
+.dm-viewer { position: fixed; inset: 0; z-index: 1000; background: rgba(255, 255, 255, .98); overflow: hidden; cursor: grab; }
+.dm-viewer.dm-viewer-dragging { cursor: grabbing; }
+.dm-viewer-stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.dm-viewer-close { position: absolute; top: 1rem; right: 1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 2px solid var(--dm-line); background: #ffffff; color: var(--dm-text); font-size: 1.1rem; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, .12); }
+.dm-viewer-close:hover { border-color: var(--dm-accent); color: var(--dm-accent); }
+.dm-viewer-hint { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); padding: .3rem .9rem;
+  border-radius: 999px; background: var(--dm-soft); color: var(--dm-muted); font-size: .7rem; pointer-events: none; }
+
+/* numbered lists: the numbers in the accent colour */
+.md-typeset ol > li::marker { color: var(--dm-accent); font-weight: 700; }
+
+/* card_list: a card whose content is a bulleted list; every item starts with a capital letter */
+.md-typeset .dm-card ul { margin: .4em 0 0 1.1em; padding: 0; }
+.md-typeset .dm-card li { margin: .15em 0; font-size: .75rem; line-height: 1.5; color: var(--dm-muted); }
+.md-typeset .dm-card li::marker { color: var(--dm-accent); }
+.md-typeset .dm-card-list li::first-letter { text-transform: uppercase; }
+
+/* ---------- content_tabs: tabs inside a page (=== "Name"), folder style ---------- */
+.md-typeset .tabbed-set { margin: 1.2rem 0 1.6rem; }
+.md-typeset .tabbed-labels { box-shadow: none; gap: .2rem; padding: 0; border-bottom: none; background: linear-gradient(var(--dm-accent), var(--dm-accent)) bottom / 100% 2px no-repeat; }
+.md-typeset .tabbed-labels > label { border: 2px solid transparent; border-bottom: none; border-radius: 10px 10px 0 0; padding: .3rem 1.2rem .35rem; line-height: 1.3;
+  font-size: .78rem; font-weight: 600; color: var(--dm-muted); background: transparent; box-shadow: none; }
+.md-typeset .tabbed-labels > label:hover { background: linear-gradient(var(--dm-soft), var(--dm-soft)) top / 100% calc(100% - 2px) no-repeat; color: #111827; }
+.md-typeset .tabbed-set > input:nth-child(1):checked ~ .tabbed-labels > :nth-child(1),
+.md-typeset .tabbed-set > input:nth-child(2):checked ~ .tabbed-labels > :nth-child(2),
+.md-typeset .tabbed-set > input:nth-child(3):checked ~ .tabbed-labels > :nth-child(3),
+.md-typeset .tabbed-set > input:nth-child(4):checked ~ .tabbed-labels > :nth-child(4),
+.md-typeset .tabbed-set > input:nth-child(5):checked ~ .tabbed-labels > :nth-child(5),
+.md-typeset .tabbed-set > input:nth-child(6):checked ~ .tabbed-labels > :nth-child(6) {
+  background: #dbe7fb; color: var(--dm-accent); font-weight: 700; border-color: var(--dm-accent); }
+.md-typeset .tabbed-labels > label::before, .md-typeset .tabbed-labels::before { display: none; }
+.js .md-typeset .tabbed-labels:before { display: none; }
+
+/* ---------- result_card: one result, collapsible (??? result "Title") ---------- */
+.md-typeset details.result, .md-typeset .admonition.result {
+  border: 2px solid var(--dm-line); border-left: 5px solid var(--dm-accent); border-radius: var(--dm-radius);
+  background: #ffffff; box-shadow: none; font-size: .78rem; margin: 1rem 0; padding: 0 1rem .4rem; }
+.md-typeset details.result > summary, .md-typeset .admonition.result > .admonition-title {
+  background: none; border: none; padding: .8rem 2rem .5rem 0; margin: 0; font-size: .95rem; font-weight: 700; color: #111827; }
+.md-typeset details.result > summary::before, .md-typeset .admonition.result > .admonition-title::before { display: none; }
+.md-typeset details.result > summary::after { color: var(--dm-accent); background-color: var(--dm-accent); top: .9rem; }
+.md-typeset details.result:not([open]) > summary { padding-bottom: .1rem; }
+.md-typeset details.result > p:first-of-type { margin-top: 0; color: var(--dm-muted); }
+
+/* figures: at most a comfortable size; the full-screen viewer shows them large */
+.md-typeset figure.dm-figure img { max-width: min(100%, 680px); max-height: 380px; width: auto; height: auto; }

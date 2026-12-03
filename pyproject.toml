@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weather-influx"
+version = "0.1.0"
+description = "Weather data on InfluxDB: ingestion, Flux analyses, plots and incremental clustering"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "influxdb-client>=1.48",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.8",
+    "pyarrow>=15",
+]
+
+[project.scripts]
+weather-influx = "weather_influx.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

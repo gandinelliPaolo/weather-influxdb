@@ -1,0 +1,6 @@
+{
+  "measurements": {
+    "temperature": {"min": -50, "max": 50, "warning": null, "alert": 45},
+    "humidity": {"min": 0, "max": 100, "warning": 90, "alert": 98}
+  }
+}

@@ -1,0 +1,3367 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="configkit.html">
+      
+      
+        <link rel="next" href="ingestion.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>influx - weather-influxdb</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/docmaker.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#influx" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="weather-influxdb" class="md-header__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            weather-influxdb
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              influx
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../doc/1_introduction/overview.html" class="md-tabs__link">
+          
+  
+  
+  Read the project
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../xray/index.html" class="md-tabs__link">
+          
+  
+  
+  Explore the code
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="weather-influxdb" class="md-nav__button md-logo" aria-label="weather-influxdb" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    weather-influxdb
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read the project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Read the project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/1_introduction/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/2_data/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doc/3_results/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the code
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explore the code
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xray/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Packages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="app.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="chartkit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chartkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="clustering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="configkit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    configkit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    influx
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="influx.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    influx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weather_influx.influx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;influx
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" influx">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;FluxQuery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" FluxQuery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.bucket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;bucket
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.imports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;imports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.DATASET_START" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;DATASET_START
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.DATASET_STOP" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;DATASET_STOP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.dataset_range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;dataset_range
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.year_range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;year_range
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.month_range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;month_range
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.measurement_filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;measurement_filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.field_filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;field_filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.tag_filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;tag_filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.season_filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;season_filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.group_by" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;group_by
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.daily_aggregation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;daily_aggregation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;mean
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.max" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;max
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;min
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.rename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;rename
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.keep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;keep
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.distinct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;distinct
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.pipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;pipe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.import_package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;import_package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.escape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;escape
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.flux_query.FluxQuery.__str__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__str__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_config.InfluxConfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;InfluxConfig
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" InfluxConfig">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_config.InfluxConfig.url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;url
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_config.InfluxConfig.token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_config.InfluxConfig.org" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;org
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_config.InfluxConfig.bucket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;bucket
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_config.InfluxConfig.timeout_ms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;timeout_ms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_config.InfluxConfig.from_sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_database.InfluxDatabase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;InfluxDatabase
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" InfluxDatabase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_database.InfluxDatabase.config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;config
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_database.InfluxDatabase.bucket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;bucket
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_database.InfluxDatabase.query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;query
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_database.InfluxDatabase.ensure_bucket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;ensure_bucket
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_database.InfluxDatabase.write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;write
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_database.InfluxDatabase.close" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;close
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_database.InfluxDatabase.__enter__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__enter__
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.influx_database.InfluxDatabase.__exit__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__exit__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.measurement_reader.MeasurementReader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;MeasurementReader
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" MeasurementReader">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.measurement_reader.MeasurementReader.FIELD" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;FIELD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.measurement_reader.MeasurementReader.database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.measurement_reader.MeasurementReader.query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;query
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.measurement_reader.MeasurementReader.read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weather_influx.influx.measurement_reader.MeasurementReader.tag_values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;tag_values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ingestion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ingestion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="queries.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tabular.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tabular
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="visualization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="influx">influx</h1>
+<div class="docmaker-picture">
+<svg width="763pt" height="813pt"
+ viewBox="0.00 0.00 763.00 813.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 795)">
+<title>classes_weather_influx_influx</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-795 744.75,-795 744.75,18 -18,18"/>
+<!-- weather_influx.influx.flux_query.FluxQuery -->
+<g id="node1" class="node">
+<title>weather_influx.influx.flux_query.FluxQuery</title>
+<g id="a_node1"><a xlink:href="#weather_influx.influx.flux_query.FluxQuery" xlink:title="weather_influx.influx.flux_query.FluxQuery" target="_top">
+<path fill="#f6fafd" stroke="none" d="M12,0C12,0 245,0 245,0 251,0 257,-6 257,-12 257,-12 257,-386 257,-386 257,-392 251,-398 245,-398 245,-398 12,-398 12,-398 6,-398 0,-392 0,-386 0,-386 0,-12 0,-12 0,-6 6,0 12,0"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-370 0,-370 257,-370 257,-370 0,-370"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="0,-283 0,-283 257,-283 257,-283 0,-283"/>
+<path fill="none" stroke="#9fc2ed" d="M12,0C12,0 245,0 245,0 251,0 257,-6 257,-12 257,-12 257,-386 257,-386 257,-392 251,-398 245,-398 245,-398 12,-398 12,-398 6,-398 0,-392 0,-386 0,-386 0,-12 0,-12 0,-6 6,0 12,0"/>
+<polygon fill="#dfebf9" stroke="none" points="1,-370 1,-397 256,-397 256,-370 1,-370"/>
+<text xml:space="preserve" text-anchor="start" x="101.88" y="-381.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">FluxQuery</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-352" font-family="Segoe UI" font-size="11.00" fill="#374151">DATASET_START : str</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-337" font-family="Segoe UI" font-size="11.00" fill="#374151">DATASET_STOP : str</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-322" font-family="Segoe UI" font-size="11.00" fill="#374151">bucket : str</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-307" font-family="Segoe UI" font-size="11.00" fill="#374151">imports : tuple[str, ...]</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-292" font-family="Segoe UI" font-size="11.00" fill="#374151">steps : tuple[str, ...]</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-265" font-family="Segoe UI" font-size="11.00" fill="#374151">daily_aggregation(function: str): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-250" font-family="Segoe UI" font-size="11.00" fill="#374151">dataset_range(): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-235" font-family="Segoe UI" font-size="11.00" fill="#374151">distinct(column: str): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-220" font-family="Segoe UI" font-size="11.00" fill="#374151">escape(value: str): str</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-205" font-family="Segoe UI" font-size="11.00" fill="#374151">field_filter(field: str): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-190" font-family="Segoe UI" font-size="11.00" fill="#374151">group_by(): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-175" font-family="Segoe UI" font-size="11.00" fill="#374151">import_package(package: str): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-160" font-family="Segoe UI" font-size="11.00" fill="#374151">keep(): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-145" font-family="Segoe UI" font-size="11.00" fill="#374151">max(): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-130" font-family="Segoe UI" font-size="11.00" fill="#374151">mean(): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-115" font-family="Segoe UI" font-size="11.00" fill="#374151">measurement_filter(measurement: str): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-100" font-family="Segoe UI" font-size="11.00" fill="#374151">min(): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-85" font-family="Segoe UI" font-size="11.00" fill="#374151">month_range(year: int, month: int): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-70" font-family="Segoe UI" font-size="11.00" fill="#374151">pipe(step: str): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-55" font-family="Segoe UI" font-size="11.00" fill="#374151">rename(): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-40" font-family="Segoe UI" font-size="11.00" fill="#374151">season_filter(season_tag: str | None): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-25" font-family="Segoe UI" font-size="11.00" fill="#374151">tag_filter(tag: str, value: str): &#39;FluxQuery&#39;</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-10" font-family="Segoe UI" font-size="11.00" fill="#374151">year_range(year: int): &#39;FluxQuery&#39;</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.influx.influx_config.InfluxConfig -->
+<g id="node2" class="node">
+<title>weather_influx.influx.influx_config.InfluxConfig</title>
+<g id="a_node2"><a xlink:href="#weather_influx.influx.influx_config.InfluxConfig" xlink:title="weather_influx.influx.influx_config.InfluxConfig" target="_top">
+<path fill="#f6fafd" stroke="none" d="M297.62,-127.5C297.62,-127.5 645.38,-127.5 645.38,-127.5 651.38,-127.5 657.38,-133.5 657.38,-139.5 657.38,-139.5 657.38,-258.5 657.38,-258.5 657.38,-264.5 651.38,-270.5 645.38,-270.5 645.38,-270.5 297.62,-270.5 297.62,-270.5 291.62,-270.5 285.62,-264.5 285.62,-258.5 285.62,-258.5 285.62,-139.5 285.62,-139.5 285.62,-133.5 291.62,-127.5 297.62,-127.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="285.62,-242.5 285.62,-242.5 657.38,-242.5 657.38,-242.5 285.62,-242.5"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="285.62,-155.5 285.62,-155.5 657.38,-155.5 657.38,-155.5 285.62,-155.5"/>
+<path fill="none" stroke="#9fc2ed" d="M297.62,-127.5C297.62,-127.5 645.38,-127.5 645.38,-127.5 651.38,-127.5 657.38,-133.5 657.38,-139.5 657.38,-139.5 657.38,-258.5 657.38,-258.5 657.38,-264.5 651.38,-270.5 645.38,-270.5 645.38,-270.5 297.62,-270.5 297.62,-270.5 291.62,-270.5 285.62,-264.5 285.62,-258.5 285.62,-258.5 285.62,-139.5 285.62,-139.5 285.62,-133.5 291.62,-127.5 297.62,-127.5"/>
+<polygon fill="#dfebf9" stroke="none" points="286.62,-242.5 286.62,-269.5 656.38,-269.5 656.38,-242.5 286.62,-242.5"/>
+<text xml:space="preserve" text-anchor="start" x="438.88" y="-254.05" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">InfluxConfig</text>
+<text xml:space="preserve" text-anchor="start" x="292.62" y="-224.5" font-family="Segoe UI" font-size="11.00" fill="#374151">bucket : str</text>
+<text xml:space="preserve" text-anchor="start" x="292.62" y="-209.5" font-family="Segoe UI" font-size="11.00" fill="#374151">org : str</text>
+<text xml:space="preserve" text-anchor="start" x="292.62" y="-194.5" font-family="Segoe UI" font-size="11.00" fill="#374151">timeout_ms : int | None</text>
+<text xml:space="preserve" text-anchor="start" x="292.62" y="-179.5" font-family="Segoe UI" font-size="11.00" fill="#374151">token : str</text>
+<text xml:space="preserve" text-anchor="start" x="292.62" y="-164.5" font-family="Segoe UI" font-size="11.00" fill="#374151">url : str</text>
+<text xml:space="preserve" text-anchor="start" x="292.62" y="-137.5" font-family="Segoe UI" font-size="11.00" fill="#374151">from_sources(settings: ConfigSource, secrets: ConfigSource): InfluxConfig</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.influx.influx_database.InfluxDatabase -->
+<g id="node3" class="node">
+<title>weather_influx.influx.influx_database.InfluxDatabase</title>
+<g id="a_node3"><a xlink:href="#weather_influx.influx.influx_database.InfluxDatabase" xlink:title="weather_influx.influx.influx_database.InfluxDatabase" target="_top">
+<path fill="#f6fafd" stroke="none" d="M392.5,-452C392.5,-452 550.5,-452 550.5,-452 556.5,-452 562.5,-458 562.5,-464 562.5,-464 562.5,-583 562.5,-583 562.5,-589 556.5,-595 550.5,-595 550.5,-595 392.5,-595 392.5,-595 386.5,-595 380.5,-589 380.5,-583 380.5,-583 380.5,-464 380.5,-464 380.5,-458 386.5,-452 392.5,-452"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="380.5,-567 380.5,-567 562.5,-567 562.5,-567 380.5,-567"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="380.5,-525 380.5,-525 562.5,-525 562.5,-525 380.5,-525"/>
+<path fill="none" stroke="#9fc2ed" d="M392.5,-452C392.5,-452 550.5,-452 550.5,-452 556.5,-452 562.5,-458 562.5,-464 562.5,-464 562.5,-583 562.5,-583 562.5,-589 556.5,-595 550.5,-595 550.5,-595 392.5,-595 392.5,-595 386.5,-595 380.5,-589 380.5,-583 380.5,-583 380.5,-464 380.5,-464 380.5,-458 386.5,-452 392.5,-452"/>
+<polygon fill="#dfebf9" stroke="none" points="381.5,-567 381.5,-594 561.5,-594 561.5,-567 381.5,-567"/>
+<text xml:space="preserve" text-anchor="start" x="432.12" y="-578.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">InfluxDatabase</text>
+<text xml:space="preserve" text-anchor="start" x="387.5" y="-549" font-family="Segoe UI" font-size="11.00" fill="#374151">bucket : str</text>
+<text xml:space="preserve" text-anchor="start" x="387.5" y="-534" font-family="Segoe UI" font-size="11.00" fill="#374151">config</text>
+<text xml:space="preserve" text-anchor="start" x="387.5" y="-507" font-family="Segoe UI" font-size="11.00" fill="#374151">close(): None</text>
+<text xml:space="preserve" text-anchor="start" x="387.5" y="-492" font-family="Segoe UI" font-size="11.00" fill="#374151">ensure_bucket(): None</text>
+<text xml:space="preserve" text-anchor="start" x="387.5" y="-477" font-family="Segoe UI" font-size="11.00" fill="#374151">query(flux: str): list[FluxRecord]</text>
+<text xml:space="preserve" text-anchor="start" x="387.5" y="-462" font-family="Segoe UI" font-size="11.00" fill="#374151">write(points: Iterable[Point]): None</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.influx.influx_config.InfluxConfig&#45;&gt;weather_influx.influx.influx_database.InfluxDatabase -->
+<g id="edge1" class="edge">
+<title>weather_influx.influx.influx_config.InfluxConfig&#45;&gt;weather_influx.influx.influx_database.InfluxDatabase</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M471.5,-270.21C471.5,-270.21 471.5,-436.09 471.5,-436.09"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="471.5,-436.33 476.3,-443.53 471.5,-450.73 466.7,-443.53 471.5,-436.33"/>
+<text xml:space="preserve" text-anchor="middle" x="458.75" y="-344.6" font-family="Segoe UI" font-size="9.00" fill="#6b7280">config</text>
+</g>
+<!-- weather_influx.influx.measurement_reader.MeasurementReader -->
+<g id="node4" class="node">
+<title>weather_influx.influx.measurement_reader.MeasurementReader</title>
+<g id="a_node4"><a xlink:href="#weather_influx.influx.measurement_reader.MeasurementReader" xlink:title="weather_influx.influx.measurement_reader.MeasurementReader" target="_top">
+<path fill="#f6fafd" stroke="none" d="M228.25,-649C228.25,-649 714.75,-649 714.75,-649 720.75,-649 726.75,-655 726.75,-661 726.75,-661 726.75,-765 726.75,-765 726.75,-771 720.75,-777 714.75,-777 714.75,-777 228.25,-777 228.25,-777 222.25,-777 216.25,-771 216.25,-765 216.25,-765 216.25,-661 216.25,-661 216.25,-655 222.25,-649 228.25,-649"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="216.25,-749 216.25,-749 726.75,-749 726.75,-749 216.25,-749"/>
+<polygon fill="#9fc2ed" stroke="#9fc2ed" points="216.25,-707 216.25,-707 726.75,-707 726.75,-707 216.25,-707"/>
+<path fill="none" stroke="#9fc2ed" d="M228.25,-649C228.25,-649 714.75,-649 714.75,-649 720.75,-649 726.75,-655 726.75,-661 726.75,-661 726.75,-765 726.75,-765 726.75,-771 720.75,-777 714.75,-777 714.75,-777 228.25,-777 228.25,-777 222.25,-777 216.25,-771 216.25,-765 216.25,-765 216.25,-661 216.25,-661 216.25,-655 222.25,-649 228.25,-649"/>
+<polygon fill="#dfebf9" stroke="none" points="217.25,-749 217.25,-776 725.75,-776 725.75,-749 217.25,-749"/>
+<text xml:space="preserve" text-anchor="start" x="417.88" y="-760.55" font-family="Segoe UI" font-weight="bold" font-size="11.00" fill="#1e3a5f">MeasurementReader</text>
+<text xml:space="preserve" text-anchor="start" x="223.25" y="-731" font-family="Segoe UI" font-size="11.00" fill="#374151">FIELD : str</text>
+<text xml:space="preserve" text-anchor="start" x="223.25" y="-716" font-family="Segoe UI" font-size="11.00" fill="#374151">database</text>
+<text xml:space="preserve" text-anchor="start" x="223.25" y="-689" font-family="Segoe UI" font-size="11.00" fill="#374151">query(measurement: str, year: int | None): FluxQuery</text>
+<text xml:space="preserve" text-anchor="start" x="223.25" y="-674" font-family="Segoe UI" font-size="11.00" fill="#374151">read(measurement: str, year: int | None, tags: dict[str, str] | None, season_tag: str | None): pd.DataFrame</text>
+<text xml:space="preserve" text-anchor="start" x="223.25" y="-659" font-family="Segoe UI" font-size="11.00" fill="#374151">tag_values(measurement: str, tag: str): list[str]</text>
+</a>
+</g>
+</g>
+<!-- weather_influx.influx.influx_database.InfluxDatabase&#45;&gt;weather_influx.influx.measurement_reader.MeasurementReader -->
+<g id="edge2" class="edge">
+<title>weather_influx.influx.influx_database.InfluxDatabase&#45;&gt;weather_influx.influx.measurement_reader.MeasurementReader</title>
+<path fill="none" stroke="#a3b1c6" stroke-width="1.6" d="M471.5,-594.87C471.5,-594.87 471.5,-633.08 471.5,-633.08"/>
+<polygon fill="none" stroke="#a3b1c6" stroke-width="1.6" points="471.5,-633.32 476.3,-640.52 471.5,-647.72 466.7,-640.52 471.5,-633.32"/>
+<text xml:space="preserve" text-anchor="middle" x="453.88" y="-605.43" font-family="Segoe UI" font-size="9.00" fill="#6b7280">database</text>
+</g>
+</g>
+</svg>
+</div>
+
+<h2 id="api">API</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="weather_influx.influx"></a>
+    <div class="doc doc-contents first">
+
+        <p>Shared InfluxDB infrastructure: configuration, the database, query building and reading.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.influx.flux_query.FluxQuery" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">FluxQuery</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">FluxQuery</span><span class="p">(</span><span class="n">bucket</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">steps</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">imports</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Builds the text of a Flux query, one step at a time.</p>
+<p><em>Pattern: Builder.</em> Each method adds one Flux step (<code>|&gt; ...</code>) and returns a
+<strong>new</strong> query, so a common base can be shared by several queries without
+being changed by them:</p>
+<div class="highlight"><pre><span></span><code><span class="n">base</span> <span class="o">=</span> <span class="p">(</span><span class="n">FluxQuery</span><span class="p">(</span><span class="n">bucket</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">year_range</span><span class="p">(</span><span class="mi">2017</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">measurement_filter</span><span class="p">(</span><span class="s2">"weather_description"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">field_filter</span><span class="p">(</span><span class="s2">"value"</span><span class="p">))</span>
+<span class="n">rain_peak</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">daily_aggregation</span><span class="p">(</span><span class="s2">"sum"</span><span class="p">)</span><span class="o">.</span><span class="n">group_by</span><span class="p">(</span><span class="s2">"city"</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<span class="nb">str</span><span class="p">(</span><span class="n">rain_peak</span><span class="p">)</span>   <span class="c1"># the Flux text</span>
+</code></pre></div>
+<p>Values embedded in string literals (measurement, tag values) are escaped.
+The steps that have no method of their own can be added with :meth:<code>pipe</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>bucket</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the bucket the query reads from.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            dataset_range (weather_influx.influx.flux_query.FluxQuery.dataset_range)" href="#weather_influx.influx.flux_query.FluxQuery.dataset_range">dataset_range</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The whole dataset (October 2012 - November 2017).</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            year_range (weather_influx.influx.flux_query.FluxQuery.year_range)" href="#weather_influx.influx.flux_query.FluxQuery.year_range">year_range</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>One calendar year.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            month_range (weather_influx.influx.flux_query.FluxQuery.month_range)" href="#weather_influx.influx.flux_query.FluxQuery.month_range">month_range</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>One calendar month.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            measurement_filter (weather_influx.influx.flux_query.FluxQuery.measurement_filter)" href="#weather_influx.influx.flux_query.FluxQuery.measurement_filter">measurement_filter</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Only the points of <code>measurement</code>.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            field_filter (weather_influx.influx.flux_query.FluxQuery.field_filter)" href="#weather_influx.influx.flux_query.FluxQuery.field_filter">field_filter</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Only the values of <code>field</code> (the ingestion writes one field, <code>value</code>).</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            tag_filter (weather_influx.influx.flux_query.FluxQuery.tag_filter)" href="#weather_influx.influx.flux_query.FluxQuery.tag_filter">tag_filter</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Only the points whose <code>tag</code> equals <code>value</code>.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            season_filter (weather_influx.influx.flux_query.FluxQuery.season_filter)" href="#weather_influx.influx.flux_query.FluxQuery.season_filter">season_filter</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Only one season (the stored tag value, such as <code>"Winter"</code>); no step for <code>None</code>.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            group_by (weather_influx.influx.flux_query.FluxQuery.group_by)" href="#weather_influx.influx.flux_query.FluxQuery.group_by">group_by</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>One table per combination of <code>columns</code>; the aggregations then work per table.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            daily_aggregation (weather_influx.influx.flux_query.FluxQuery.daily_aggregation)" href="#weather_influx.influx.flux_query.FluxQuery.daily_aggregation">daily_aggregation</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>One value per day, computed with <code>function</code> (<code>"sum"</code>, <code>"min"</code>, <code>"max"</code>...).</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            mean (weather_influx.influx.flux_query.FluxQuery.mean)" href="#weather_influx.influx.flux_query.FluxQuery.mean">mean</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            max (weather_influx.influx.flux_query.FluxQuery.max)" href="#weather_influx.influx.flux_query.FluxQuery.max">max</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            min (weather_influx.influx.flux_query.FluxQuery.min)" href="#weather_influx.influx.flux_query.FluxQuery.min">min</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            rename (weather_influx.influx.flux_query.FluxQuery.rename)" href="#weather_influx.influx.flux_query.FluxQuery.rename">rename</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Rename columns: <code>rename(_value="min_humidity")</code>.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            keep (weather_influx.influx.flux_query.FluxQuery.keep)" href="#weather_influx.influx.flux_query.FluxQuery.keep">keep</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Drop every column except <code>columns</code>.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            distinct (weather_influx.influx.flux_query.FluxQuery.distinct)" href="#weather_influx.influx.flux_query.FluxQuery.distinct">distinct</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The distinct values of <code>column</code>.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            pipe (weather_influx.influx.flux_query.FluxQuery.pipe)" href="#weather_influx.influx.flux_query.FluxQuery.pipe">pipe</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Add a Flux step written by hand (without the leading <code>|&gt;</code>).</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            import_package (weather_influx.influx.flux_query.FluxQuery.import_package)" href="#weather_influx.influx.flux_query.FluxQuery.import_package">import_package</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Import a Flux package (<code>"date"</code>), written at the top of the query.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            escape (weather_influx.influx.flux_query.FluxQuery.escape)" href="#weather_influx.influx.flux_query.FluxQuery.escape">escape</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Escape a value so it can be embedded in a Flux string literal.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            __str__ (weather_influx.influx.flux_query.FluxQuery.__str__)" href="#weather_influx.influx.flux_query.FluxQuery.__str__">__str__</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            bucket (weather_influx.influx.flux_query.FluxQuery.bucket)" href="#weather_influx.influx.flux_query.FluxQuery.bucket">bucket</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            steps (weather_influx.influx.flux_query.FluxQuery.steps)" href="#weather_influx.influx.flux_query.FluxQuery.steps">steps</a></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            imports (weather_influx.influx.flux_query.FluxQuery.imports)" href="#weather_influx.influx.flux_query.FluxQuery.imports">imports</a></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            DATASET_START (weather_influx.influx.flux_query.FluxQuery.DATASET_START)" href="#weather_influx.influx.flux_query.FluxQuery.DATASET_START">DATASET_START</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            DATASET_STOP (weather_influx.influx.flux_query.FluxQuery.DATASET_STOP)" href="#weather_influx.influx.flux_query.FluxQuery.DATASET_STOP">DATASET_STOP</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.bucket" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">bucket</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">bucket</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.steps" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">steps</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">steps</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.imports" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">imports</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">imports</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.DATASET_START" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">DATASET_START</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">DATASET_START</span> <span class="o">=</span> <span class="s1">'2012-09-01T00:00:00Z'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.DATASET_STOP" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">DATASET_STOP</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">DATASET_STOP</span> <span class="o">=</span> <span class="s1">'2017-12-01T00:00:00Z'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.dataset_range" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">dataset_range</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">dataset_range</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The whole dataset (October 2012 - November 2017).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.year_range" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">year_range</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">year_range</span><span class="p">(</span><span class="n">year</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>One calendar year.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.month_range" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">month_range</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">month_range</span><span class="p">(</span><span class="n">year</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">month</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>One calendar month.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.measurement_filter" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">measurement_filter</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">measurement_filter</span><span class="p">(</span><span class="n">measurement</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Only the points of <code>measurement</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.field_filter" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">field_filter</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">field_filter</span><span class="p">(</span><span class="n">field</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Only the values of <code>field</code> (the ingestion writes one field, <code>value</code>).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.tag_filter" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">tag_filter</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">tag_filter</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Only the points whose <code>tag</code> equals <code>value</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.season_filter" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">season_filter</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">season_filter</span><span class="p">(</span><span class="n">season_tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Only one season (the stored tag value, such as <code>"Winter"</code>); no step for <code>None</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.group_by" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">group_by</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">group_by</span><span class="p">(</span><span class="o">*</span><span class="n">columns</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>One table per combination of <code>columns</code>; the aggregations then work per table.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.daily_aggregation" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">daily_aggregation</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">daily_aggregation</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>One value per day, computed with <code>function</code> (<code>"sum"</code>, <code>"min"</code>, <code>"max"</code>...).</p>
+<p>Each value is stamped with the start of its day (<code>timeSrc: "_start"</code>):
+by default InfluxDB stamps a window with its end, which is midnight of
+the next day, so every day would carry the date of the following one.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.mean" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">mean</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">mean</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.max" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">max</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">max</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.min" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">min</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">min</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.rename" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">rename</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">rename</span><span class="p">(</span><span class="o">**</span><span class="n">columns</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Rename columns: <code>rename(_value="min_humidity")</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.keep" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">keep</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">keep</span><span class="p">(</span><span class="o">*</span><span class="n">columns</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Drop every column except <code>columns</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.distinct" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">distinct</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">distinct</span><span class="p">(</span><span class="n">column</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The distinct values of <code>column</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.pipe" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">pipe</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">pipe</span><span class="p">(</span><span class="n">step</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Add a Flux step written by hand (without the leading <code>|&gt;</code>).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.import_package" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">import_package</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">import_package</span><span class="p">(</span><span class="n">package</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Import a Flux package (<code>"date"</code>), written at the top of the query.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.escape" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">escape</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">escape</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Escape a value so it can be embedded in a Flux string literal.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.flux_query.FluxQuery.__str__" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">__str__</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">__str__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.influx.influx_config.InfluxConfig" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">InfluxConfig</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">InfluxConfig</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">org</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">bucket</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">timeout_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Connection settings for InfluxDB. Plain immutable data.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            url (weather_influx.influx.influx_config.InfluxConfig.url)" href="#weather_influx.influx.influx_config.InfluxConfig.url">url</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>address of the server.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            token (weather_influx.influx.influx_config.InfluxConfig.token)" href="#weather_influx.influx.influx_config.InfluxConfig.token">token</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the API token (a secret).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            org (weather_influx.influx.influx_config.InfluxConfig.org)" href="#weather_influx.influx.influx_config.InfluxConfig.org">org</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the organisation.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            bucket (weather_influx.influx.influx_config.InfluxConfig.bucket)" href="#weather_influx.influx.influx_config.InfluxConfig.bucket">bucket</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the bucket the project reads and writes.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            timeout_ms (weather_influx.influx.influx_config.InfluxConfig.timeout_ms)" href="#weather_influx.influx.influx_config.InfluxConfig.timeout_ms">timeout_ms</a></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>timeout of each request in milliseconds; <code>None</code> for the
+client's default.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            from_sources (weather_influx.influx.influx_config.InfluxConfig.from_sources)" href="#weather_influx.influx.influx_config.InfluxConfig.from_sources">from_sources</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Build the settings from two sources: the plain ones and the secrets.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.influx_config.InfluxConfig.url" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">url</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">url</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.influx_config.InfluxConfig.token" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">token</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">token</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.influx_config.InfluxConfig.org" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">org</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">org</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.influx_config.InfluxConfig.bucket" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">bucket</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">bucket</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.influx_config.InfluxConfig.timeout_ms" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">timeout_ms</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">timeout_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.influx_config.InfluxConfig.from_sources" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">from_sources</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">from_sources</span><span class="p">(</span><span class="n">settings</span><span class="p">:</span> <span class="n">ConfigSource</span><span class="p">,</span> <span class="n">secrets</span><span class="p">:</span> <span class="n">ConfigSource</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InfluxConfig</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Build the settings from two sources: the plain ones and the secrets.</p>
+<p><code>settings</code> gives <code>url</code>, <code>org</code>, <code>bucket</code> and, optionally,
+<code>timeout_ms</code> (usually <code>config/influx.json</code>); <code>secrets</code> gives
+<code>INFLUX_TOKEN</code> (usually the environment or <code>.env</code>).</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="KeyError">KeyError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if a required value is missing.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.influx.influx_database.InfluxDatabase" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">InfluxDatabase</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">InfluxDatabase</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">InfluxConfig</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>The InfluxDB bucket of the project: run Flux queries and write points.</p>
+<p>It owns the one <code>InfluxDBClient</code> of a run, which nobody else sees. Use it
+as a context manager: <code>with InfluxDatabase(config) as database:</code> opens
+the client and closes it on exit, even when an error occurs; closing also
+flushes the pending writes.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>config</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            InfluxConfig (weather_influx.influx.influx_config.InfluxConfig)" href="#weather_influx.influx.influx_config.InfluxConfig">InfluxConfig</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>url, token, organisation and bucket.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            query (weather_influx.influx.influx_database.InfluxDatabase.query)" href="#weather_influx.influx.influx_database.InfluxDatabase.query">query</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Run <code>flux</code> and return all records of all result tables.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            ensure_bucket (weather_influx.influx.influx_database.InfluxDatabase.ensure_bucket)" href="#weather_influx.influx.influx_database.InfluxDatabase.ensure_bucket">ensure_bucket</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Create the bucket if it does not exist yet.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            write (weather_influx.influx.influx_database.InfluxDatabase.write)" href="#weather_influx.influx.influx_database.InfluxDatabase.write">write</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>Write <code>points</code> to the bucket.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            close (weather_influx.influx.influx_database.InfluxDatabase.close)" href="#weather_influx.influx.influx_database.InfluxDatabase.close">close</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            __enter__ (weather_influx.influx.influx_database.InfluxDatabase.__enter__)" href="#weather_influx.influx.influx_database.InfluxDatabase.__enter__">__enter__</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            __exit__ (weather_influx.influx.influx_database.InfluxDatabase.__exit__)" href="#weather_influx.influx.influx_database.InfluxDatabase.__exit__">__exit__</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            config (weather_influx.influx.influx_database.InfluxDatabase.config)" href="#weather_influx.influx.influx_database.InfluxDatabase.config">config</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            bucket (weather_influx.influx.influx_database.InfluxDatabase.bucket)" href="#weather_influx.influx.influx_database.InfluxDatabase.bucket">bucket</a></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The bucket that queries read from and points are written to.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.influx_database.InfluxDatabase.config" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">config</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">config</span> <span class="o">=</span> <span class="n">config</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.influx_database.InfluxDatabase.bucket" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">bucket</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">bucket</span><span class="p">:</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The bucket that queries read from and points are written to.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.influx_database.InfluxDatabase.query" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">query</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">query</span><span class="p">(</span><span class="n">flux</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">FluxRecord</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Run <code>flux</code> and return all records of all result tables.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="RuntimeError">RuntimeError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>if InfluxDB cannot be reached.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.influx_database.InfluxDatabase.ensure_bucket" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">ensure_bucket</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">ensure_bucket</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Create the bucket if it does not exist yet.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.influx_database.InfluxDatabase.write" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">write</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">write</span><span class="p">(</span><span class="n">points</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Point</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Write <code>points</code> to the bucket.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.influx_database.InfluxDatabase.close" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">close</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">close</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.influx_database.InfluxDatabase.__enter__" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">__enter__</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">__enter__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">InfluxDatabase</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.influx_database.InfluxDatabase.__exit__" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">__exit__</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">__exit__</span><span class="p">(</span><span class="o">*</span><span class="n">exc_info</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="weather_influx.influx.measurement_reader.MeasurementReader" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">MeasurementReader</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">MeasurementReader</span><span class="p">(</span><span class="n">database</span><span class="p">:</span> <span class="n">InfluxDatabase</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Reads raw points of any measurement from InfluxDB, as a table.</p>
+<p>A standard block built with :class:<code>FluxQuery</code>, for the cases that need the
+points themselves rather than an aggregation computed by InfluxDB. It knows
+nothing about temperatures, countries or seasons: the caller says which
+measurement to read and which tags to filter on.</p>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><span class="n">reader</span> <span class="o">=</span> <span class="n">MeasurementReader</span><span class="p">(</span><span class="n">database</span><span class="p">)</span>
+<span class="n">reader</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"temperature"</span><span class="p">,</span> <span class="n">year</span><span class="o">=</span><span class="mi">2015</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">"Country"</span><span class="p">:</span> <span class="s2">"Canada"</span><span class="p">},</span> <span class="n">season_tag</span><span class="o">=</span><span class="s2">"Winter"</span><span class="p">)</span>
+<span class="n">reader</span><span class="o">.</span><span class="n">tag_values</span><span class="p">(</span><span class="s2">"temperature"</span><span class="p">,</span> <span class="s2">"Country"</span><span class="p">)</span>   <span class="c1"># ["Canada", "Israel", ...]</span>
+</code></pre></div>
+</details>
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>database</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            InfluxDatabase (weather_influx.influx.influx_database.InfluxDatabase)" href="#weather_influx.influx.influx_database.InfluxDatabase">InfluxDatabase</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>runs the Flux queries on its bucket.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Methods:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            query (weather_influx.influx.measurement_reader.MeasurementReader.query)" href="#weather_influx.influx.measurement_reader.MeasurementReader.query">query</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The common base: <code>measurement</code> in one year (or the whole dataset), field <code>value</code>.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            read (weather_influx.influx.measurement_reader.MeasurementReader.read)" href="#weather_influx.influx.measurement_reader.MeasurementReader.read">read</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The points of <code>measurement</code>, filtered on <code>tags</code> and on the season.</p>
+                </div>
+              </td>
+            </tr>
+            <tr class="doc-section-item">
+              <td><code><a class="autorefs autorefs-internal" title="            tag_values (weather_influx.influx.measurement_reader.MeasurementReader.tag_values)" href="#weather_influx.influx.measurement_reader.MeasurementReader.tag_values">tag_values</a></code></td>
+              <td>
+                <div class="doc-md-description">
+                  <p>The distinct values of <code>tag</code> in <code>measurement</code>, sorted.</p>
+                </div>
+              </td>
+            </tr>
+      </tbody>
+    </table>
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            FIELD (weather_influx.influx.measurement_reader.MeasurementReader.FIELD)" href="#weather_influx.influx.measurement_reader.MeasurementReader.FIELD">FIELD</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><a class="autorefs autorefs-internal" title="            database (weather_influx.influx.measurement_reader.MeasurementReader.database)" href="#weather_influx.influx.measurement_reader.MeasurementReader.database">database</a></code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.measurement_reader.MeasurementReader.FIELD" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">FIELD</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">FIELD</span> <span class="o">=</span> <span class="s1">'value'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="weather_influx.influx.measurement_reader.MeasurementReader.database" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">database</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">database</span> <span class="o">=</span> <span class="n">database</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.measurement_reader.MeasurementReader.query" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">query</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">query</span><span class="p">(</span><span class="n">measurement</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxQuery</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The common base: <code>measurement</code> in one year (or the whole dataset), field <code>value</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.measurement_reader.MeasurementReader.read" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">read</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read</span><span class="p">(</span><span class="n">measurement</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">tags</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">season_tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The points of <code>measurement</code>, filtered on <code>tags</code> and on the season.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A table with a <code>time</code> column, a <code>value</code> column and one column per</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>tag of the points (<code>city</code>, <code>Country</code>, <code>season</code>, ...).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="weather_influx.influx.measurement_reader.MeasurementReader.tag_values" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">tag_values</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">tag_values</span><span class="p">(</span><span class="n">measurement</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The distinct values of <code>tag</code> in <code>measurement</code>, sorted.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "toc.integrate", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/docmaker.js"></script>
+      
+    
+  </body>
+</html>

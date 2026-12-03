@@ -1,0 +1,9 @@
+{
+  "queries": {
+    "1": {"class": "weather_influx.queries.SeasonalTemperatureQuery"},
+    "2": {"class": "weather_influx.queries.DailyHumidityVariationQuery", "params": {"year": 2012, "month": 11}},
+    "3": {"class": "weather_influx.queries.RainyDayPeakQuery", "params": {"year": 2017}},
+    "4": {"class": "weather_influx.queries.MonthlyTemperatureQuery", "params": {"slope_threshold": 0.1}},
+    "5": {"class": "weather_influx.queries.AnnualHumidityQuery"}
+  }
+}

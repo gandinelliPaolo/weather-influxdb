@@ -1,0 +1,24 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+site/
+.ipynb_checkpoints/
+*.log
+readerLog/
+risultati_cluster/
+risultati_query/
+valoriNA.txt
+output.txt
+
+# docMaker: generated site, rebuilt by docmaker build
+docmaker/output/
+
+# data and outputs of the programs: the CSV files come from Kaggle (see README)
+data_raw/
+results/
+charts/
+logs/
